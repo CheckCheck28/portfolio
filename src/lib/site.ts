@@ -9,8 +9,8 @@ export const site = {
   // lang = language code: hi = Hindi, or = Odia, bn = Bengali. Set to [] to hide the whole row.
   localizedNames: [
     { lang: 'hi', text: 'आपका नाम' },
-    {lang: 'or', text: 'ଆପଣଙ୍କର ନାମ'},
-    { lang: 'bn', text: 'আপনার নাম' }
+    { lang: 'or', text: 'ଆପଣଙ୍କ ନାମ' },
+    { lang: 'bn', text: 'আপনার নাম' },
   ],
   handle: 'yourhandle',
   brand: 'yourname.dev',

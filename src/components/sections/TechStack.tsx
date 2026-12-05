@@ -197,10 +197,6 @@ const TechStack = () => {
           reduced ? 'py-20 md:py-28' : 'h-svh'
         }`}
       >
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute right-[-12%] top-1/2 h-[60vh] w-[55vw] -translate-y-1/2 rounded-full bg-accent/10 blur-3xl"
-        />
 
         <div className="relative z-10 flex shrink-0 flex-col justify-center gap-5 px-6 pt-24 pb-4 sm:px-8 md:w-[46%] md:gap-8 md:px-12 md:py-0 lg:w-[42%] lg:px-16">
           <AnimatedHeading
