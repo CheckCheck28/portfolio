@@ -9,13 +9,13 @@ export const site = {
   nameHindi: 'अर्च्चित पशायत',
   handle: 'yourhandle',
   brand: 'yourname.dev',
-  email: 'you@example.com',
-  location: 'Your Country',
+  email: 'architpasayat28@gmail.com',
+  location: 'India',
   // IANA time zone for the footer clock, e.g. 'America/New_York', 'Europe/London', 'Asia/Kolkata'
-  timeZone: 'UTC',
-  timeZoneLabel: 'UTC',
+  timeZone: 'IST',
+  timeZoneLabel: 'India/Bhubaneswar',
   url: 'https://your-domain.example.com',
-  jobTitle: 'Full Stack Developer',
+  jobTitle: 'Student',
   tagline: 'One-line tagline about what you build and who you build it for.',
   roles: [
     'Your Primary Role',
