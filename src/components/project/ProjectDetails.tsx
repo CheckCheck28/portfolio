@@ -133,7 +133,6 @@ export default function ProjectDetails({ project }: { project: Project }) {
         {project.images && project.images.length > 0 && (
           <div className="mb-10 sm:mb-14 md:mb-20">
             <div className="relative">
-              <div aria-hidden="true" className="absolute -inset-x-3 sm:-inset-x-6 -inset-y-8 sm:-inset-y-10 -z-10 rounded-[3rem] bg-accent/20 blur-3xl opacity-60" />
               <div className="rounded-[1.25rem] sm:rounded-[1.75rem] overflow-hidden border border-white/10 bg-surface-card shadow-[0_40px_120px_-30px_rgba(0,0,0,0.9)]">
                 <div className="flex items-center gap-2 px-4 py-3 bg-surface-float border-b border-white/[0.06]">
                   <span className="w-2.5 h-2.5 rounded-full bg-[#FF5F57]" />

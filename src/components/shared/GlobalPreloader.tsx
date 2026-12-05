@@ -4,8 +4,8 @@ import React, { useEffect, useRef, useState } from 'react';
 import { gsap } from '@/lib/gsap';
 import { site } from '@/lib/site';
 
-const BG = '#0C0B0A';
-const SKY = 'radial-gradient(120% 90% at 72% -10%, #1B1917 0%, #100F0D 45%, #0C0B0A 75%)';
+const BG = '#070B14';
+const SKY = 'radial-gradient(120% 90% at 72% -10%, #142038 0%, #0B1120 45%, #070B14 75%)';
 const MIN_DISPLAY_MS = 2200;
 const HARD_CAP_MS = 5200;
 const QUICK_MIN_MS = 450;
@@ -55,7 +55,6 @@ export default function GlobalPreloader({ onReveal, onComplete, quick = false }:
   const flashRef = useRef<HTMLDivElement>(null);
   const seamRef = useRef<SVGLineElement>(null);
   const vignetteRef = useRef<HTMLDivElement>(null);
-  const glowRef = useRef<HTMLDivElement>(null);
 
   const [soundOn, setSoundOn] = useState(false);
 
@@ -211,7 +210,7 @@ export default function GlobalPreloader({ onReveal, onComplete, quick = false }:
       }
     };
 
-    const strokeBlade = (head: number, maxW: number, fill: string, blur: number, shadow: string, alpha: number) => {
+    const strokeBlade = (head: number, maxW: number, fill: string, alpha: number) => {
       const N = 36;
       const steps = Math.max(2, Math.ceil(N * head));
       const left: Pt[] = [];
@@ -236,8 +235,6 @@ export default function GlobalPreloader({ onReveal, onComplete, quick = false }:
       for (let i = right.length - 1; i >= 0; i--) ctx.lineTo(right[i].x, right[i].y);
       ctx.closePath();
       ctx.fillStyle = fill;
-      ctx.shadowColor = shadow;
-      ctx.shadowBlur = small ? Math.min(blur, 10) : blur;
       ctx.globalAlpha = alpha;
       ctx.fill();
     };
@@ -258,7 +255,8 @@ export default function GlobalPreloader({ onReveal, onComplete, quick = false }:
           e.y = H + 8;
           e.x = Math.random() * W;
         }
-        ctx.fillStyle = `rgba(255,${130 + Math.round(60 * s.lit)},${80 + Math.round(70 * s.lit)},${eb * e.a})`;
+        // Blue at rest, warming to gold as the slash lights up.
+        ctx.fillStyle = `rgba(${Math.round(91 + 137 * s.lit)},${Math.round(140 + 45 * s.lit)},${Math.round(255 - 163 * s.lit)},${eb * e.a})`;
         ctx.beginPath();
         ctx.arc(e.x, e.y, e.r, 0, Math.PI * 2);
         ctx.fill();
@@ -269,14 +267,7 @@ export default function GlobalPreloader({ onReveal, onComplete, quick = false }:
         const R = (small ? 46 : 84) * s.glint;
         ctx.save();
         ctx.translate(g.x, g.y);
-        const halo = ctx.createRadialGradient(0, 0, 0, 0, 0, R * 0.55);
-        halo.addColorStop(0, `rgba(255,236,214,${0.85 * s.glint})`);
-        halo.addColorStop(1, 'rgba(255,120,70,0)');
-        ctx.fillStyle = halo;
-        ctx.beginPath();
-        ctx.arc(0, 0, R * 0.55, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.fillStyle = `rgba(255,248,238,${0.95 * s.glint})`;
+        ctx.fillStyle = `rgba(244,248,255,${0.95 * s.glint})`;
         {
           const rx = R;
           const ry = R * 0.045;
@@ -307,7 +298,7 @@ export default function GlobalPreloader({ onReveal, onComplete, quick = false }:
         p.x += p.vx * dt;
         p.y += p.vy * dt;
         const k = 1 - p.life / p.max;
-        ctx.fillStyle = p.warm ? `rgba(255,150,80,${k})` : `rgba(255,244,226,${k})`;
+        ctx.fillStyle = p.warm ? `rgba(228,185,92,${k})` : `rgba(238,244,255,${k})`;
         ctx.fillRect(p.x, p.y, p.r, p.r);
       }
 
@@ -315,11 +306,9 @@ export default function GlobalPreloader({ onReveal, onComplete, quick = false }:
         ctx.globalCompositeOperation = 'lighter';
         const w = Math.max(0.0001, s.cutW);
         const k = s.boltA;
-        strokeBlade(s.boltT, (small ? 34 : 54) * w, 'rgba(255,84,48,0.22)', 0, 'rgba(0,0,0,0)', k);
-        strokeBlade(s.boltT, (small ? 12 : 18) * w, 'rgba(255,150,100,0.85)', 30, 'rgba(255,90,50,0.9)', k);
-        strokeBlade(s.boltT, (small ? 4 : 6) * w + 1.4, '#ffffff', 10, 'rgba(255,230,210,1)', k);
+        strokeBlade(s.boltT, (small ? 12 : 18) * w, 'rgba(110,160,255,0.9)', k);
+        strokeBlade(s.boltT, (small ? 4 : 6) * w + 1.4, '#ffffff', k);
         ctx.globalAlpha = 1;
-        ctx.shadowBlur = 0;
       }
 
       ctx.globalCompositeOperation = 'source-over';
@@ -364,7 +353,6 @@ export default function GlobalPreloader({ onReveal, onComplete, quick = false }:
     };
 
     gsap.fromTo(textEls, { opacity: 0, y: 10, filter: 'blur(8px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: quick ? 0.7 : 1.2, ease: 'power3.out', delay: quick ? 0.05 : 0.15 });
-    if (glowRef.current) gsap.fromTo(glowRef.current, { opacity: 0, yPercent: 14 }, { opacity: 1, yPercent: 0, duration: quick ? 0.8 : 3, ease: 'power2.out', delay: quick ? 0 : 0.2 });
 
     const tlRefs: gsap.core.Timeline[] = [];
     strikeRef.current = () => {
@@ -441,7 +429,6 @@ export default function GlobalPreloader({ onReveal, onComplete, quick = false }:
           tR + 0.02,
         )
         .to(fx.current, { cutW: 0.1, duration: quick ? 0.2 : 0.7, ease: 'power3.out' }, tR);
-      if (!quick && glowRef.current) tl.to(glowRef.current, { opacity: 1.5, scale: 1.1, duration: 0.2 }, tR).to(glowRef.current, { opacity: 1, scale: 1, duration: 0.9, ease: 'power2.out' }, tR + 0.2);
       tl.add(() => {
         const n = small ? 20 : 44;
         for (let i = 0; i < n; i++) throwSparks(curvePoint(slashA, slashC, slashB, Math.random()), 1, 1.1);
@@ -453,7 +440,6 @@ export default function GlobalPreloader({ onReveal, onComplete, quick = false }:
         .fromTo(seam, { opacity: 0 }, { opacity: 0.9, duration: 0.08, ease: 'none' }, tCut)
         .to(seam, { opacity: 0, duration: quick ? 0.8 : 1.4, ease: 'power2.out' }, tCut + 0.08)
         .to(vignetteRef.current, { opacity: 0, duration: 0.6 }, tCut)
-        .to(glowRef.current, { opacity: 0, duration: 0.8, ease: 'power2.in' }, tCut)
         .to(A, { x: ax, y: ay, rotation: -2, duration: quick ? 0.9 : 1.5, ease: quick ? 'power4.in' : 'power3.inOut' }, tCut + (quick ? 0 : 0.05))
         .to(B, { x: -ax, y: -ay, rotation: 2, duration: quick ? 0.9 : 1.5, ease: quick ? 'power4.in' : 'power3.inOut' }, tCut + (quick ? 0 : 0.05))
         .to(wrap, { scale: 1, duration: 0.6, ease: 'power2.out' }, tCut)
@@ -475,7 +461,7 @@ export default function GlobalPreloader({ onReveal, onComplete, quick = false }:
     <div aria-hidden="true" className="ld-text absolute inset-0 flex flex-col items-center justify-center gap-6 pointer-events-none opacity-0">
       <p className="flex items-baseline gap-[0.45em] text-3xl sm:text-5xl text-cream/90 leading-none">
         <span className="font-sans font-semibold tracking-tight">{site.firstName}</span>
-        <span className="italic font-normal" style={{ fontFamily: 'var(--font-fraunces), serif' }}>
+        <span className="italic font-normal text-gold" style={{ fontFamily: 'var(--font-fraunces), serif' }}>
           {site.lastName}
         </span>
       </p>
@@ -501,22 +487,11 @@ export default function GlobalPreloader({ onReveal, onComplete, quick = false }:
           {wordmark}
         </div>
 
-        <div
-          ref={glowRef}
-          aria-hidden="true"
-          className="absolute inset-x-0 bottom-0 h-[70%] pointer-events-none opacity-0"
-          style={{ background: 'radial-gradient(60% 80% at 50% 118%, rgba(255,77,46,0.34) 0%, rgba(255,77,46,0.12) 40%, transparent 72%)', transformOrigin: '50% 100%' }}
-        />
 
         <canvas ref={canvasRef} aria-hidden="true" className="absolute inset-0" />
 
         <svg aria-hidden="true" className="absolute inset-0 h-full w-full pointer-events-none overflow-visible" style={{ mixBlendMode: 'screen' }}>
-          <defs>
-            <filter id="seam-glow" x="-50%" y="-50%" width="200%" height="200%">
-              <feGaussianBlur stdDeviation="5" />
-            </filter>
-          </defs>
-          <line ref={seamRef} x1="0" y1="0" x2="0" y2="0" stroke="#FF5A36" strokeWidth="12" filter="url(#seam-glow)" opacity="0" />
+          <line ref={seamRef} x1="0" y1="0" x2="0" y2="0" stroke="#8FB0FF" strokeWidth="2" opacity="0" />
         </svg>
 
         <div
@@ -531,7 +506,7 @@ export default function GlobalPreloader({ onReveal, onComplete, quick = false }:
         ref={flashRef}
         aria-hidden="true"
         className="absolute inset-0 pointer-events-none opacity-0"
-        style={{ background: 'radial-gradient(ellipse at 50% 45%, #FFF6EC 0%, #FFD9C0 60%, #FF9C75 100%)' }}
+        style={{ background: 'radial-gradient(ellipse at 50% 45%, #F4F8FF 0%, #D6E4FF 60%, #9DB9FF 100%)' }}
       />
 
       <div ref={hudRef} className="absolute inset-0 pointer-events-none">

@@ -21,36 +21,39 @@
 
   --spacing-section: clamp(6rem, 12vw, 11rem);
 
-  --color-cream: #F3EEE5;
-  --color-ink: #11100E;
-  --color-accent: #FF4D2E;
-  --color-accent-light: #FF7A5C;
-  --color-accent-muted: #E8431F;
-  --color-accent-deep: #B8300F;
-  --color-on-accent: #11100E;
-  --color-cursor-fill: #FF4D2E;
-  --color-warm: #5F584E;
-  --color-warm-light: #A59D90;
-  --color-muted: #B0A89B;
-  --color-light: #D6CFC3;
-  --color-elevated: #24221F;
-  --color-elevated-dark: #1A1917;
-  --color-surface: #151412;
-  --color-surface-base: #0D0C0B;
-  --color-surface-card: #1A1917;
-  --color-surface-float: #201E1B;
-  --color-surface-border: #2A2723;
-  --color-surface-mid: #181715;
-  --color-border: #DDD5C7;
-  --color-border-dark: #D3CABA;
-  --color-border-subtle: #2D2A26;
-  --color-border-subtler: #221F1C;
-  --color-charcoal: #1A1816;
-  --color-gray-soft: #9A9286;
-  --color-gray-mid: #6F675C;
-  --color-gray-btn: #6F675C;
-  --color-footer-bg: #E9E2D5;
-  --color-footer-border: #D8CFBF;
+  --color-cream: #EEF2F9;
+  --color-ink: #0A0F1C;
+  --color-accent: #5B8CFF;
+  --color-accent-light: #8FB0FF;
+  --color-accent-muted: #4A78F0;
+  --color-accent-deep: #2B4FD0;
+  --color-gold: #E4B95C;
+  --color-gold-light: #F0CF86;
+  --color-gold-deep: #9A6F12;
+  --color-on-accent: #0A0F1C;
+  --color-cursor-fill: #5B8CFF;
+  --color-warm: #56627C;
+  --color-warm-light: #98A4BC;
+  --color-muted: #A3AEC4;
+  --color-light: #CBD3E3;
+  --color-elevated: #1B2540;
+  --color-elevated-dark: #131B2E;
+  --color-surface: #0F1524;
+  --color-surface-base: #070B14;
+  --color-surface-card: #131B2E;
+  --color-surface-float: #19223A;
+  --color-surface-border: #222C45;
+  --color-surface-mid: #121A2B;
+  --color-border: #D5DCEA;
+  --color-border-dark: #C7D0E2;
+  --color-border-subtle: #243049;
+  --color-border-subtler: #1A2338;
+  --color-charcoal: #121A2B;
+  --color-gray-soft: #8E9AB3;
+  --color-gray-mid: #66728C;
+  --color-gray-btn: #66728C;
+  --color-footer-bg: #E3E9F4;
+  --color-footer-border: #CFD8E8;
   --ease-in-expo: cubic-bezier(0.1, 0, 0.3, 1);
   --ease-custom: cubic-bezier(0.76, 0, 0.24, 1);
 }
@@ -205,29 +208,9 @@ body.cursor-disabled * {
 }
 
 .hero-aurora { --px: 0; --py: 0; }
-.hero-aurora .ha-blob { position: absolute; border-radius: 9999px; will-change: transform; }
-.hero-aurora .ha-sun {
-  width: 78vmax; height: 78vmax; left: 50%; bottom: -74vmax; margin-left: -39vmax;
-  background: radial-gradient(circle at 50% 38%, #FF5A36 0%, #FF4D2E 24%, rgba(232,67,31,0.85) 40%, rgba(160,48,22,0.5) 56%, rgba(70,24,12,0.22) 68%, transparent 76%);
-  opacity: 0.8;
-  transform: translate3d(calc(var(--px) * -40px), calc(var(--py) * -24px), 0);
-  animation: ha-breathe 14s ease-in-out infinite;
-}
-.hero-aurora .ha-amber {
-  width: 40vmax; height: 40vmax; left: -14vmax; bottom: -26vmax;
-  background: radial-gradient(circle, rgba(255,176,96,0.5), transparent 65%);
-  transform: translate3d(calc(var(--px) * 60px), calc(var(--py) * 30px), 0);
-  animation: ha-drift-a 22s ease-in-out infinite alternate;
-}
-.hero-aurora .ha-rose {
-  width: 34vmax; height: 34vmax; right: -12vmax; bottom: -22vmax;
-  background: radial-gradient(circle, rgba(214,84,48,0.3), transparent 65%);
-  transform: translate3d(calc(var(--px) * 80px), calc(var(--py) * 40px), 0);
-  animation: ha-drift-b 26s ease-in-out infinite alternate;
-}
 .hero-aurora .ha-grid {
   position: absolute; inset: 0;
-  background-image: linear-gradient(to right, rgba(17,16,14,0.07) 1px, transparent 1px);
+  background-image: linear-gradient(to right, rgba(10, 15, 28,0.07) 1px, transparent 1px);
   background-size: 16.666% 100%;
   background-position: 8.33% 0;
   -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 85%);
@@ -236,22 +219,18 @@ body.cursor-disabled * {
 .hero-aurora .ha-ticks { position: absolute; left: 0; right: 0; top: 96px; height: 1rem; }
 .hero-aurora .ha-ticks span {
   position: absolute; transform: translateX(-50%);
-  font-family: var(--font-geist-mono), monospace; font-size: 10px; letter-spacing: 0.2em; color: rgba(17,16,14,0.38);
+  font-family: var(--font-geist-mono), monospace; font-size: 10px; letter-spacing: 0.2em; color: rgba(10, 15, 28,0.38);
 }
 .hero-aurora .ha-grain {
   position: absolute; inset: 0; opacity: 0.07; mix-blend-mode: multiply;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
-.hero-aurora .ha-fade { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(243,238,229,0.0) 55%, rgba(243,238,229,0) 100%); }
-@keyframes ha-breathe { 0%,100% { scale: 1; opacity: .85; } 50% { scale: 1.07; opacity: 1; } }
-@keyframes ha-drift-a { to { translate: 6vmax -4vmax; } }
-@keyframes ha-drift-b { to { translate: -7vmax -3vmax; } }
-@media (max-width: 767px) { .hero-aurora .ha-ticks { display: none; } .hero-aurora .ha-sun { bottom: -62vmax; } }
-@media (prefers-reduced-motion: reduce) { .hero-aurora .ha-blob { animation: none; } }
+.hero-aurora .ha-fade { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(238, 242, 249,0.0) 55%, rgba(238, 242, 249,0) 100%); }
+@media (max-width: 767px) { .hero-aurora .ha-ticks { display: none; } }
 
 :root{--font-geist-sans:'Geist Variable';--font-geist-mono:'Geist Mono Variable';--font-fraunces:'Fraunces Variable';}
 
-html.pl body::before { content: ""; position: fixed; inset: 0; z-index: 99998; background: #0C0B0A; }
+html.pl body::before { content: ""; position: fixed; inset: 0; z-index: 99998; background: #070B14; }
 
 
 /* Footer name in other scripts. Noto Sans matches the Geist sans used for the English name
@@ -260,3 +239,10 @@ html.pl body::before { content: ""; position: fixed; inset: 0; z-index: 99998; b
 .script-hi { font-family: 'Noto Sans Devanagari Variable', 'Noto Sans Devanagari', 'Mangal', sans-serif; }
 .script-or { font-family: 'Noto Sans Oriya', 'Kalinga', sans-serif; }
 .script-bn { font-family: 'Noto Sans Bengali', 'Vrinda', sans-serif; }
+
+/* Small "scroll" cue in the hero: a short line segment drifting down a thin track. */
+@keyframes scroll-hint-drop {
+  0% { transform: translateY(-100%); }
+  70%, 100% { transform: translateY(200%); }
+}
+.scroll-hint-drop { animation: scroll-hint-drop 2.2s cubic-bezier(0.6, 0, 0.3, 1) infinite; }

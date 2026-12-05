@@ -9,7 +9,7 @@ import { site, socials } from '@/lib/site';
 export const metadata = siteMetadata;
 
 export const viewport: Viewport = {
-  themeColor: '#11100E',
+  themeColor: '#0A0F1C',
 };
 
 const personJsonLd = {

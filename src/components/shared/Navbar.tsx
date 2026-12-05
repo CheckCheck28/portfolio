@@ -711,7 +711,7 @@ const Navbar: React.FC<NavbarProps> = ({ hamburgerOnly = false }) => {
             <NavbarBrand logoRef={logoRef} handleLinkClick={handleLinkClick} />
             <ul
               ref={linksContainerRef}
-              className="flex gap-6 text-charcoal text-[15px] font-sans font-medium tracking-tight rounded-full border border-black/[0.06] bg-cream/55 backdrop-blur-xl backdrop-saturate-150 px-7 py-2.5 shadow-[0_8px_30px_-12px_rgba(17,16,14,0.25)]"
+              className="flex gap-6 text-charcoal text-[15px] font-sans font-medium tracking-tight rounded-full border border-black/[0.06] bg-cream/55 backdrop-blur-xl backdrop-saturate-150 px-7 py-2.5 shadow-[0_8px_30px_-12px_rgba(10, 15, 28,0.25)]"
             >
               {links.filter((l) => !l.menuOnly).map((link) => (
                 <AnimatedLink key={link.href}>

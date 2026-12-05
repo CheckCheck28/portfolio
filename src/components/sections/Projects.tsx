@@ -304,7 +304,7 @@ function MobileSnapProjects({ projects, router }: MobileSnapProjectsProps) {
         <AnimatedHeading
           words={[{ t: 'Things' }, { t: "I've" }, { t: 'shipped', serif: true }]}
           className="text-[clamp(3rem,14vw,5rem)] leading-none text-charcoal"
-          accentClassName="text-accent-deep"
+          accentClassName="text-gold-deep"
         />
       </div>
 
@@ -328,7 +328,7 @@ function MobileSnapProjects({ projects, router }: MobileSnapProjectsProps) {
           const arrow = (
             <span
               className="mc-cta reveal-hide flex shrink-0 items-center justify-center w-9 h-9 rounded-full text-ink text-sm"
-              style={{ background: 'var(--color-accent)', boxShadow: '0 0 16px rgba(255, 77, 46, 0.3)' }}
+              style={{ background: 'var(--color-accent)' }}
               aria-hidden="true"
             >
               →
@@ -581,7 +581,7 @@ export default function ProjectsPage() {
     const row = e.currentTarget;
     const line = row.querySelector('.hover-line-ref');
     if (line) gsap.to(line, { width: '100%', duration: 0.15, ease: 'power2.out' });
-    gsap.to(row, { backgroundColor: 'rgba(255, 77, 46, 0.08)', duration: 0.15, ease: 'power2.out' });
+    gsap.to(row, { backgroundColor: 'rgba(91, 140, 255, 0.08)', duration: 0.15, ease: 'power2.out' });
     const scrollY = window.__lenis
       ? Math.round(window.__lenis.scroll)
       : Math.round(window.scrollY);
@@ -601,7 +601,7 @@ export default function ProjectsPage() {
           <AnimatedHeading
             words={[{ t: 'Things' }, { t: "I've" }, { t: 'shipped', serif: true }]}
             className="text-[clamp(2.5rem,7vw,6.5rem)] leading-none text-charcoal"
-            accentClassName="text-accent-deep"
+            accentClassName="text-gold-deep"
           />
         </div>
         <hr className="border-t border-border w-full mb-4" />

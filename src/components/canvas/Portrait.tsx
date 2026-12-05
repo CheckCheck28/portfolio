@@ -3,9 +3,9 @@
 import { useEffect, useRef, useState } from 'react';
 import FlowField from '@/components/canvas/FlowField';
 
-const INK = '#11100E';
-const PAPER = '#F3EEE5';
-const ACCENT = '#FF4D2E';
+const INK = '#0A0F1C';
+const PAPER = '#EEF2F9';
+const ACCENT = '#5B8CFF';
 const INTRO_MS = 1900;
 
 interface Cell {

@@ -24,8 +24,8 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
   useEffect(() => {
     console.log(
       `%c ${site.brand} %c ${site.url} `,
-      'background: #11100E; color: #F3EEE5; padding: 4px 8px; border-radius: 4px 0 0 4px; font-family: monospace; font-weight: bold;',
-      'background: #FF4D2E; color: #11100E; padding: 4px 8px; border-radius: 0 4px 4px 0; font-family: monospace; font-weight: bold; border: 1px solid #FF4D2E;'
+      'background: #0A0F1C; color: #EEF2F9; padding: 4px 8px; border-radius: 4px 0 0 4px; font-family: monospace; font-weight: bold;',
+      'background: #5B8CFF; color: #0A0F1C; padding: 4px 8px; border-radius: 0 4px 4px 0; font-family: monospace; font-weight: bold; border: 1px solid #5B8CFF;'
     );
 
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

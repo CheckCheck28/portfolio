@@ -120,7 +120,7 @@ const Services = () => {
               </div>
 
               <div className="grid md:grid-cols-12 gap-4 md:gap-8 pt-4 md:pt-10">
-                <p aria-hidden="true" className="hidden md:block md:col-span-4 serif-accent text-accent text-3xl lg:text-[2.6rem] leading-[1.1] pr-6">
+                <p aria-hidden="true" className="hidden md:block md:col-span-4 serif-accent text-gold text-3xl lg:text-[2.6rem] leading-[1.1] pr-6">
                   {service.aside}
                 </p>
                 <div className="md:col-span-7 md:col-start-6 space-y-4 md:space-y-6">

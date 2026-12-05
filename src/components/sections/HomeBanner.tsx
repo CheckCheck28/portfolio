@@ -10,6 +10,7 @@ import { site } from '@/lib/site';
 import { useReducedMotion } from '@/lib/useReducedMotion';
 
 import HeroAurora from '@/components/canvas/HeroAurora';
+import ScrollHint from '@/components/ui/ScrollHint';
 
 const RoleTicker = () => {
   const roles = site.roles;
@@ -97,7 +98,6 @@ const HomeBanner = () => {
   const stampRef = useRef<HTMLDivElement>(null);
   const sectionRef = useRef<HTMLDivElement>(null);
   const innerContentRef = useRef<HTMLDivElement>(null);
-  const spotlightRef = useRef<HTMLDivElement>(null);
   const splitsRef = useRef<SplitText[]>([]);
   const hasPlayedRef = useRef(false);
   const removeHoverRef = useRef<(() => void) | null>(null);
@@ -208,31 +208,6 @@ const HomeBanner = () => {
     return () => window.removeEventListener('preloaderComplete', handlePreloaderComplete);
   }, [playIntro]);
 
-  useEffect(() => {
-    if (reduced) return;
-    const handleMouseMove = (e: MouseEvent) => {
-      if (!spotlightRef.current || !sectionRef.current) return;
-      const rect = sectionRef.current.getBoundingClientRect();
-      spotlightRef.current.style.setProperty('--x', `${e.clientX - rect.left}px`);
-      spotlightRef.current.style.setProperty('--y', `${e.clientY - rect.top}px`);
-      gsap.to(spotlightRef.current, { opacity: 1, duration: 0.5, overwrite: 'auto' });
-    };
-    const handleMouseLeave = () => {
-      gsap.to(spotlightRef.current, { opacity: 0, duration: 0.8, overwrite: 'auto' });
-    };
-    const section = sectionRef.current;
-    if (section) {
-      section.addEventListener('mousemove', handleMouseMove);
-      section.addEventListener('mouseleave', handleMouseLeave);
-    }
-    return () => {
-      if (section) {
-        section.removeEventListener('mousemove', handleMouseMove);
-        section.removeEventListener('mouseleave', handleMouseLeave);
-      }
-    };
-  }, [reduced]);
-
   useGSAP(
     () => {
       if (reduced || !sectionRef.current || !innerContentRef.current) return;
@@ -265,17 +240,7 @@ const HomeBanner = () => {
       className="min-h-[100dvh] md:min-h-screen px-6 sm:px-8 md:px-12 lg:px-16 pt-28 pb-8 md:pt-20 md:pb-0 bg-cream flex items-center relative overflow-hidden"
     >
       <HeroAurora />
-
-      {!reduced && (
-        <div
-          ref={spotlightRef}
-          className="absolute inset-0 pointer-events-none z-[1] opacity-0"
-          style={{
-            background: 'radial-gradient(400px circle at var(--x, 0px) var(--y, 0px), rgba(255, 77, 46, 0.10), transparent 85%)',
-            willChange: 'opacity',
-          }}
-        />
-      )}
+      <ScrollHint />
 
       <div ref={innerContentRef} className="max-w-7xl mx-auto w-full relative z-10">
         <div className="relative text-center">
@@ -309,7 +274,7 @@ const HomeBanner = () => {
           <div className="max-w-2xl w-full text-center mx-auto">
             <p
               ref={paragraphRef}
-              className="hero-hide text-balance text-ink [text-shadow:0_0_16px_rgba(243,238,229,0.95)] font-sans sm:text-xl md:text-2xl leading-snug mb-8 md:mb-10 text-center mx-auto"
+              className="hero-hide text-balance text-ink font-sans sm:text-xl md:text-2xl leading-snug mb-8 md:mb-10 text-center mx-auto"
             >
               {site.tagline}
             </p>

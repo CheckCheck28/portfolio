@@ -15,8 +15,8 @@ export default function ProjectLoading() {
         .shimmer-box {
           position: relative;
           overflow: hidden;
-          background-color: #0F1613;
-          border: 1px solid #2A2723;
+          background-color: #0F1524;
+          border: 1px solid #222C45;
         }
         .shimmer-box::after {
           content: '';
@@ -26,9 +26,7 @@ export default function ProjectLoading() {
           background: linear-gradient(
             90deg,
             transparent 0%,
-            rgba(255, 255, 255, 0.04) 30%,
-            rgba(255, 77, 46, 0.08) 50%,
-            rgba(255, 255, 255, 0.04) 70%,
+            rgba(255, 255, 255, 0.05) 50%,
             transparent 100%
           );
           animation: shimmerGlow 2.2s infinite ease-in-out;
@@ -81,7 +79,7 @@ export default function ProjectLoading() {
 
       <div className="flex flex-col gap-12 mb-16">
         <div className="shimmer-box w-full aspect-[16/10] max-h-[750px] rounded-2xl flex flex-col items-center justify-center gap-3">
-          <div className="w-3 h-3 rounded-full bg-accent pulse-subtle shadow-[0_0_12px_rgba(255, 77, 46,0.6)]" />
+          <div className="w-3 h-3 rounded-full bg-accent pulse-subtle shadow-[0_0_12px_rgba(91, 140, 255,0.6)]" />
           <span className="font-mono text-[11px] uppercase tracking-[0.25em] text-white/40">
             Loading Project Media
           </span>

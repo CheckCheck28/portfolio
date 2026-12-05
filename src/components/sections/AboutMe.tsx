@@ -231,7 +231,7 @@ const About = () => {
             <div className="mb-12 text-center md:mb-20">
               <h3 className="font-display text-[clamp(2.5rem,7vw,6.5rem)] font-semibold tracking-[-0.045em] leading-[0.95] text-light">
                 <span className="experience-word inline-block overflow-hidden align-top"><span className="block">The</span></span>{' '}
-                <span className="experience-word inline-block overflow-hidden align-top"><span className="serif-accent block normal-case tracking-[-0.05em] text-accent">path</span></span>{' '}
+                <span className="experience-word inline-block overflow-hidden align-top"><span className="serif-accent block normal-case tracking-[-0.05em] text-gold">path</span></span>{' '}
                 <span className="experience-word inline-block overflow-hidden align-top"><span className="block">so far.</span></span>
               </h3>
             </div>
@@ -243,7 +243,7 @@ const About = () => {
                   ref={pathRef}
                   d="M32 0 C25 84 39 164 32 250 C25 334 39 416 32 500 C25 584 39 666 32 750 C25 834 39 916 32 1000"
                   fill="none"
-                  stroke="rgba(243, 238, 229, 0.28)"
+                  stroke="rgba(238, 242, 249, 0.28)"
                   strokeWidth="1.5"
                 />
               </svg>

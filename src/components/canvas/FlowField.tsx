@@ -76,7 +76,7 @@ export default function FlowField() {
         return p;
       });
 
-      ctx.fillStyle = '#151412';
+      ctx.fillStyle = '#0F1524';
       ctx.fillRect(0, 0, width, height);
       if (reduced) renderStatic();
     };
@@ -119,7 +119,7 @@ export default function FlowField() {
     };
 
     const drawFrame = () => {
-      ctx.fillStyle = 'rgba(21, 20, 18, 0.045)';
+      ctx.fillStyle = 'rgba(15, 21, 36, 0.045)';
       ctx.fillRect(0, 0, width, height);
 
       ctx.lineWidth = 1.15;
@@ -129,9 +129,9 @@ export default function FlowField() {
 
         const fadeEdge = Math.sin((p.life / p.maxLife) * Math.PI);
         if (p.hueMix === 0) {
-          ctx.strokeStyle = `rgba(255, 77, 46, ${0.34 + fadeEdge * 0.4})`;
+          ctx.strokeStyle = `rgba(91, 140, 255, ${0.34 + fadeEdge * 0.4})`;
         } else {
-          ctx.strokeStyle = `rgba(243, 238, 229, ${0.12 + fadeEdge * 0.2})`;
+          ctx.strokeStyle = `rgba(238, 242, 249, ${0.12 + fadeEdge * 0.2})`;
         }
         ctx.beginPath();
         ctx.moveTo(p.px, p.py);

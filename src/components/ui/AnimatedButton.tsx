@@ -36,25 +36,25 @@ const AnimatedButton: React.FC<AnimatedButtonProps> = ({
       bgColor = 'bg-cream';
       textColor = 'text-ink';
       borderColor = 'border-2 border-ink';
-      rippleColor = 'rgba(17, 16, 14, 0.1)';
-      hoverBgColor = '#E9E3D7';
-      originalBgColor = '#F3EEE5';
+      rippleColor = 'rgba(10, 15, 28, 0.1)';
+      hoverBgColor = '#E0E7F3';
+      originalBgColor = '#EEF2F9';
       break;
     case 'primary':
       bgColor = 'bg-accent';
       textColor = 'text-on-accent';
       borderColor = 'border border-accent';
-      rippleColor = 'rgba(17, 16, 14, 0.12)';
-      hoverBgColor = '#E8431F';
-      originalBgColor = '#FF4D2E';
+      rippleColor = 'rgba(10, 15, 28, 0.12)';
+      hoverBgColor = '#4A78F0';
+      originalBgColor = '#5B8CFF';
       break;
     case 'outline':
       bgColor = 'bg-cream';
       textColor = 'text-ink';
       borderColor = 'border border-ink/40';
-      rippleColor = 'rgba(17, 26, 22, 0.08)';
-      hoverBgColor = '#E9E3D7';
-      originalBgColor = '#F3EEE5';
+      rippleColor = 'rgba(10, 15, 28, 0.08)';
+      hoverBgColor = '#E0E7F3';
+      originalBgColor = '#EEF2F9';
       break;
     case 'dark':
     default:
@@ -62,8 +62,8 @@ const AnimatedButton: React.FC<AnimatedButtonProps> = ({
       textColor = 'text-cream';
       borderColor = 'border border-elevated-dark';
       rippleColor = 'rgba(255, 255, 255, 0.15)';
-      hoverBgColor = '#24221F';
-      originalBgColor = '#181715';
+      hoverBgColor = '#1B2540';
+      originalBgColor = '#121A2B';
       break;
   }
 

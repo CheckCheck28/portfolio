@@ -27,25 +27,25 @@ export default async function Image({ params }: { params: Promise<{ slug: string
           flexDirection: 'column',
           justifyContent: 'space-between',
           padding: 72,
-          background: '#11100E',
-          color: '#F3EEE5',
+          background: '#0A0F1C',
+          color: '#EEF2F9',
           fontFamily: 'sans-serif',
         }}
       >
-        <div style={{ display: 'flex', fontSize: 26, letterSpacing: 4, color: '#FF4D2E', textTransform: 'uppercase' }}>
+        <div style={{ display: 'flex', fontSize: 26, letterSpacing: 4, color: '#5B8CFF', textTransform: 'uppercase' }}>
           {type}
         </div>
         <div style={{ display: 'flex', flexDirection: 'column' }}>
           <div style={{ display: 'flex', fontSize: 84, fontWeight: 800, lineHeight: 1.02, letterSpacing: -2 }}>
             {title}
           </div>
-          <div style={{ display: 'flex', marginTop: 28, fontSize: 28, color: '#A59D90' }}>{tech}</div>
+          <div style={{ display: 'flex', marginTop: 28, fontSize: 28, color: '#98A4BC' }}>{tech}</div>
         </div>
         <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 28, alignItems: 'center' }}>
           <div style={{ display: 'flex' }}>{site.name}</div>
-          <div style={{ display: 'flex', color: '#FF4D2E' }}>{site.brand}</div>
+          <div style={{ display: 'flex', color: '#5B8CFF' }}>{site.brand}</div>
         </div>
-        <div style={{ position: 'absolute', left: 0, bottom: 0, width: '100%', height: 10, background: '#FF4D2E', display: 'flex' }} />
+        <div style={{ position: 'absolute', left: 0, bottom: 0, width: '100%', height: 10, background: '#5B8CFF', display: 'flex' }} />
       </div>
     ),
     size,
