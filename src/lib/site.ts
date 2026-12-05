@@ -2,11 +2,11 @@
 // Edit this file first - the rest of the site reads from it.
 
 export const site = {
-  name: 'Your Name',
-  firstName: 'Your',
-  lastName: 'Name',
+  name: 'Archit Pasayat',
+  firstName: 'Archit',
+  lastName: 'Pasayat',
   // Your name written in Hindi (Devanagari), shown large in the footer. Set to '' to hide it.
-  nameHindi: 'आपका नाम',
+  nameHindi: 'अर्च्चित पशायत',
   handle: 'yourhandle',
   brand: 'yourname.dev',
   email: 'you@example.com',
