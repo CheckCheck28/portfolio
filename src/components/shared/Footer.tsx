@@ -65,12 +65,18 @@ const Footer = () => {
         <p aria-hidden="true" className="mb-6 md:mb-8 select-none font-display font-semibold tracking-[-0.06em] leading-[0.95] whitespace-nowrap text-[clamp(1.5rem,11.4vw,11.5rem)] text-light/90">
           {site.firstName} <span className="serif-accent text-accent">{site.lastName}</span>
         </p>
-        {site.nameHindi && (
+        {site.localizedNames.length > 0 && (
           <div className="mb-12 md:mb-16 -mt-4 md:-mt-8 flex items-center gap-5 md:gap-8">
-            <span aria-hidden="true" className="h-px flex-1 bg-border-subtle translate-y-3 md:translate-y-5" />
-            <p lang="hi" className="devanagari text-accent text-[clamp(2rem,5.5vw,4.5rem)] select-none">
-              {site.nameHindi}
-            </p>
+            <span aria-hidden="true" className="h-px flex-1 bg-border-subtle hidden sm:block" />
+            <ul className="flex flex-col items-end gap-y-0 ml-auto text-right">
+              {site.localizedNames.map((n) => (
+                <li key={n.lang}>
+                  <p lang={n.lang} className={`script script-${n.lang} text-accent text-[clamp(1.5rem,3.6vw,3rem)] select-none`}>
+                    {n.text}
+                  </p>
+                </li>
+              ))}
+            </ul>
           </div>
         )}
         <div className="grid grid-cols-2 md:grid-cols-3 gap-8 md:gap-12 mb-10 md:mb-12">

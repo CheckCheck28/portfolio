@@ -2,20 +2,25 @@
 // Edit this file first - the rest of the site reads from it.
 
 export const site = {
-  name: 'Archit Pasayat',
-  firstName: 'Archit',
-  lastName: 'Pasayat',
-  // Your name written in Hindi (Devanagari), shown large in the footer. Set to '' to hide it.
-  nameHindi: 'अर्च्चित पशायत',
+  name: 'Your Name',
+  firstName: 'Your',
+  lastName: 'Name',
+  // Your name in other languages, shown in the footer. Add, remove or reorder freely.
+  // lang = language code: hi = Hindi, or = Odia, bn = Bengali. Set to [] to hide the whole row.
+  localizedNames: [
+    { lang: 'hi', text: 'आपका नाम' },
+    { lang: 'or', text: 'ଆପଣଙ୍କ ନାମ' },
+    { lang: 'bn', text: 'আপনার নাম' },
+  ],
   handle: 'yourhandle',
   brand: 'yourname.dev',
-  email: 'architpasayat28@gmail.com',
-  location: 'India',
+  email: 'you@example.com',
+  location: 'Your Country',
   // IANA time zone for the footer clock, e.g. 'America/New_York', 'Europe/London', 'Asia/Kolkata'
-  timeZone: 'IST',
-  timeZoneLabel: 'India/Bhubaneswar',
+  timeZone: 'UTC',
+  timeZoneLabel: 'UTC',
   url: 'https://your-domain.example.com',
-  jobTitle: 'Student',
+  jobTitle: 'Full Stack Developer',
   tagline: 'One-line tagline about what you build and who you build it for.',
   roles: [
     'Your Primary Role',

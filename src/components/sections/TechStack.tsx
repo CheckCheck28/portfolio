@@ -1,11 +1,11 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useRef } from 'react';
 import Image from 'next/image';
 import { gsap, ScrollTrigger, useGSAP } from '@/lib/gsap';
 import { useReducedMotion } from '@/lib/useReducedMotion';
+import { socials } from '@/lib/site';
 import AnimatedHeading from '@/components/ui/AnimateHeading';
-import ScrollWordReveal from '@/components/ui/ScrollWordReveal';
 
 export interface TechItem {
   name: string;
@@ -84,19 +84,19 @@ export const STACK_SECTIONS: StackCategory[] = [
   },
 ];
 
-const BENTO_SPAN: Record<string, string> = {
-  frontend: 'md:col-span-12 lg:col-span-7',
-  backend: 'md:col-span-6 lg:col-span-5',
-  database: 'md:col-span-6 lg:col-span-5',
-  devops: 'md:col-span-12 lg:col-span-7',
-  tools: 'md:col-span-12',
-};
+const ALL_TECH = STACK_SECTIONS.flatMap((sec) =>
+  sec.technologies.map((tech) => ({ ...tech, group: sec.title })),
+);
+
+// Soft fade at the top and bottom edge of the scrolling list.
+const LIST_MASK =
+  'linear-gradient(to bottom, transparent 0%, #000 16%, #000 70%, transparent 100%)';
 
 const TechStack = () => {
-  const [activeFilter, setActiveFilter] = useState<string>('all');
-  const containerRef = useRef<HTMLDivElement>(null);
-  const sectionRefs = useRef<(HTMLDivElement | null)[]>([]);
-  const titleRefs = useRef<(HTMLHeadingElement | null)[]>([]);
+  const containerRef = useRef<HTMLElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const viewportRef = useRef<HTMLDivElement>(null);
+  const listRef = useRef<HTMLUListElement>(null);
   const reduced = useReducedMotion();
 
   const headingWords = [
@@ -105,196 +105,172 @@ const TechStack = () => {
     { t: 'reach', serif: true },
     { t: 'for' },
   ];
-  const descriptionText =
-    "The tools and technologies you use most often.";
-
-  const filterOptions = [
-    { id: 'all', label: 'All Categories' },
-    { id: 'frontend', label: 'Frontend' },
-    { id: 'backend', label: 'Backend & Real-Time' },
-    { id: 'database', label: 'Database & ORM' },
-    { id: 'devops', label: 'DevOps & Cloud' },
-    { id: 'tools', label: 'AI, Testing & Tools' },
-  ];
-
-  const visibleSections =
-    activeFilter === 'all'
-      ? STACK_SECTIONS
-      : STACK_SECTIONS.filter((sec) => sec.id === activeFilter);
+  const descriptionText = 'The tools and technologies you use most often.';
 
   useGSAP(
     () => {
-      if (reduced) return;
-      sectionRefs.current.forEach((section, index) => {
-        if (!section) return;
-        const items = section.querySelectorAll('.tech-item');
-        const title = titleRefs.current[index];
+      const panel = panelRef.current;
+      const viewport = viewportRef.current;
+      const list = listRef.current;
+      if (reduced || !panel || !viewport || !list) return;
 
-        if (title) {
-          gsap.fromTo(
-            title,
-            { opacity: 0, y: 30 },
-            {
-              opacity: 1,
-              y: 0,
-              duration: 0.8,
-              ease: 'power2.out',
-              scrollTrigger: {
-                trigger: section,
-                start: 'top 90%',
-                end: 'top 70%',
-                scrub: 0.5,
-              },
-            },
-          );
-        }
+      const items = Array.from(list.children) as HTMLElement[];
+      let centers: number[] = [];
+      let focusY = 0;
+      let travel = 1;
+      let height = 1;
+      let active = -1;
 
-        if (items.length > 0) {
-          gsap.fromTo(
-            items,
-            { opacity: 0, y: 30 },
-            {
-              opacity: 1,
-              y: 0,
-              stagger: 0.05,
-              duration: 0.6,
-              ease: 'power2.out',
-              scrollTrigger: {
-                trigger: section,
-                start: 'top 90%',
-                end: 'top 70%',
-                scrub: 0.5,
-              },
-            },
-          );
+      // Where each item sits inside the list, and where the "focus line" is.
+      const measure = () => {
+        height = viewport.clientHeight;
+        focusY = height * 0.42;
+        centers = items.map((el) => el.offsetTop + el.offsetHeight / 2);
+        travel = Math.max(1, centers[centers.length - 1] - centers[0]);
+      };
+
+      // progress 0 = first item on the focus line, 1 = last item on it.
+      const render = (progress: number) => {
+        const y = focusY - centers[0] - progress * travel;
+        list.style.transform = `translate3d(0, ${y}px, 0)`;
+
+        const reach = height * 0.5;
+        let nearest = 0;
+        let nearestDist = Infinity;
+        items.forEach((el, i) => {
+          const dist = Math.abs(centers[i] + y - focusY);
+          if (dist < nearestDist) {
+            nearestDist = dist;
+            nearest = i;
+          }
+          el.style.opacity = Math.max(0.06, 1 - dist / reach).toFixed(3);
+        });
+
+        if (nearest !== active) {
+          if (active >= 0) items[active].removeAttribute('data-active');
+          items[nearest].setAttribute('data-active', 'true');
+          active = nearest;
         }
+      };
+
+      measure();
+      // A short pause on the last item before the page scrolls on.
+      const holdAfter = () => height * 0.3;
+
+      ScrollTrigger.create({
+        trigger: panel,
+        start: 'top top',
+        end: () => {
+          measure();
+          return `+=${travel + holdAfter()}`;
+        },
+        pin: true,
+        anticipatePin: 1,
+        invalidateOnRefresh: true,
+        onUpdate: (self) =>
+          render(Math.min(1, (self.progress * (travel + holdAfter())) / travel)),
+        onRefresh: (self) =>
+          render(Math.min(1, (self.progress * (travel + holdAfter())) / travel)),
       });
+
+      // Web fonts change the text size, so measure again once they load.
+      let cancelled = false;
+      document.fonts?.ready.then(() => {
+        if (!cancelled) ScrollTrigger.refresh();
+      });
+      return () => {
+        cancelled = true;
+      };
     },
-    { scope: containerRef, dependencies: [activeFilter, reduced] },
+    { scope: containerRef, dependencies: [reduced] },
   );
-
-  useEffect(() => {
-    const id = requestAnimationFrame(() => ScrollTrigger.refresh());
-    return () => cancelAnimationFrame(id);
-  }, [activeFilter]);
-
-  const handleMouseEnter = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (
-      typeof window !== 'undefined' &&
-      (window.matchMedia('(pointer: coarse)').matches ||
-        !window.matchMedia('(hover: hover)').matches)
-    ) {
-      return;
-    }
-    const img = e.currentTarget.querySelector('img');
-    if (!img) return;
-    gsap.to(img, { y: -3, scale: 1.12, duration: 0.35, ease: 'power2.out', overwrite: 'auto' });
-  };
-
-  const handleMouseLeave = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (
-      typeof window !== 'undefined' &&
-      (window.matchMedia('(pointer: coarse)').matches ||
-        !window.matchMedia('(hover: hover)').matches)
-    ) {
-      return;
-    }
-    const img = e.currentTarget.querySelector('img');
-    if (!img) return;
-    gsap.to(img, { y: 0, scale: 1, duration: 0.35, ease: 'power2.out', overwrite: 'auto' });
-  };
 
   return (
     <section
       ref={containerRef}
       id="tech-stack"
-      className="bg-ink text-light pt-12 pb-16 md:pt-32 md:pb-20 rounded-b-4xl overflow-hidden"
+      className="relative z-10 bg-ink text-light rounded-b-4xl overflow-hidden"
     >
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 md:px-12 lg:px-16">
-        <div className="mb-10 md:mb-14">
+      <div
+        ref={panelRef}
+        className={`relative flex flex-col md:flex-row ${
+          reduced ? 'py-20 md:py-28' : 'h-svh'
+        }`}
+      >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute right-[-12%] top-1/2 h-[60vh] w-[55vw] -translate-y-1/2 rounded-full bg-accent/10 blur-3xl"
+        />
+
+        <div className="relative z-10 flex shrink-0 flex-col justify-center gap-5 px-6 pt-24 pb-4 sm:px-8 md:w-[46%] md:gap-8 md:px-12 md:py-0 lg:w-[42%] lg:px-16">
           <AnimatedHeading
             words={headingWords}
-            className="text-[clamp(2.5rem,7vw,6.5rem)] mb-4"
+            className="text-[clamp(2.25rem,5.2vw,5rem)]"
           />
-          <ScrollWordReveal
-            text={descriptionText}
-            offset={['start 0.95', 'end 0.7']}
-            className="text-base sm:text-lg md:text-xl text-gray-soft font-sans leading-relaxed"
-          />
-        </div>
-
-        <div role="group" aria-label="Filter technologies by category" className="mb-12 flex flex-wrap gap-2 sm:gap-3 items-center">
-          {filterOptions.map((option) => {
-            const isActive = activeFilter === option.id;
-            return (
-              <button
-                key={option.id}
-                type="button"
-                aria-pressed={isActive}
-                onClick={() => setActiveFilter(option.id)}
-                className={`text-xs sm:text-sm font-mono tracking-wider px-3.5 py-2.5 sm:py-2 rounded-full border transition-all duration-300 cursor-pointer ${
-                  isActive
-                    ? 'bg-cream text-ink border-cream font-semibold shadow-md'
-                    : 'bg-elevated-dark/60 text-gray-soft border-white/10 hover:border-accent/40 hover:text-cream'
-                }`}
-              >
-                {option.label}
-              </button>
-            );
-          })}
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-5">
-          {visibleSections.map((stack, index) => (
-            <div
-              key={stack.id}
-              ref={(el) => {
-                sectionRefs.current[index] = el;
-              }}
-              className={`relative overflow-hidden rounded-[1.75rem] md:rounded-[2rem] border border-surface-border bg-surface-card p-4 min-[400px]:p-5 sm:p-7 md:p-8 shadow-[0_24px_60px_-30px_rgba(0,0,0,0.8)] ${
-                activeFilter === 'all' ? BENTO_SPAN[stack.id] ?? 'md:col-span-6' : 'md:col-span-12'
-              }`}
+          <p className="max-w-[34ch] font-sans text-base leading-relaxed text-gray-soft md:text-lg">
+            {descriptionText}
+          </p>
+          <a
+            href={socials.github.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group/btn mt-2 inline-flex w-fit items-center justify-between gap-10 border border-cream/60 px-5 py-4 font-mono text-xs uppercase tracking-widest text-cream transition-colors duration-300 hover:border-accent hover:bg-accent hover:text-on-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent md:gap-14"
+          >
+            View GitHub
+            <svg
+              aria-hidden="true"
+              width="14"
+              height="14"
+              viewBox="0 0 14 14"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.4"
+              className="transition-transform duration-300 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"
             >
-              <div aria-hidden="true" className="pointer-events-none absolute -top-24 -right-24 h-56 w-56 rounded-full bg-accent/10 blur-3xl" />
-              <div className="relative mb-6 flex items-end justify-between gap-4">
-                <h3
-                  ref={(el) => {
-                    titleRefs.current[index] = el;
-                  }}
-                  className="text-2xl sm:text-3xl font-semibold text-cream tracking-[-0.035em] font-display leading-none"
-                >
-                  {stack.title}
-                </h3>
-                <span className="font-mono text-[11px] text-warm-light tracking-widest whitespace-nowrap">
-                  {String(stack.technologies.length).padStart(2, '0')} tools
-                </span>
-              </div>
+              <path d="M2 12 12 2M4.5 2H12v7.5" />
+            </svg>
+          </a>
+        </div>
 
-              <div className={`relative grid grid-cols-2 gap-2.5 ${activeFilter === 'all' && stack.id !== 'frontend' && stack.id !== 'devops' && stack.id !== 'tools' ? 'min-[540px]:grid-cols-3 md:grid-cols-2' : 'min-[540px]:grid-cols-3 xl:grid-cols-4'}`}>
-                {stack.technologies.map((tech, i) => (
-                  <div
-                    key={i}
-                    className="tech-item group flex items-center gap-2.5 p-2.5 sm:p-3 rounded-2xl transition-all duration-300 hover:bg-surface-float border border-white/[0.05] hover:border-accent/40 bg-surface/60"
-                    onMouseEnter={handleMouseEnter}
-                    onMouseLeave={handleMouseLeave}
+        <div
+          ref={viewportRef}
+          className={`relative min-h-0 flex-1 px-6 sm:px-8 md:h-full md:pl-0 md:pr-12 lg:pr-16 ${
+            reduced ? '' : 'overflow-hidden'
+          }`}
+          style={
+            reduced
+              ? undefined
+              : { maskImage: LIST_MASK, WebkitMaskImage: LIST_MASK }
+          }
+        >
+          <ul ref={listRef} className="will-change-transform">
+            {ALL_TECH.map((tech) => (
+              <li
+                key={tech.name}
+                className="group py-0.5 text-cream transition-colors duration-300 data-[active=true]:text-accent md:py-1"
+              >
+                <div className="flex items-start gap-4">
+                  <span className="font-display text-[clamp(2.25rem,9vw,3.25rem)] font-medium leading-[1.1] tracking-[-0.045em] md:text-[clamp(2.75rem,5.4vw,5.5rem)]">
+                    {tech.name}
+                  </span>
+                  <span
+                    className={`mt-[1.1em] hidden items-center gap-2 whitespace-nowrap font-mono text-xs text-warm-light transition-opacity duration-300 lg:inline-flex lg:mt-[1.4em] ${
+                      reduced ? 'opacity-100' : 'opacity-0 group-data-[active=true]:opacity-100'
+                    }`}
                   >
-                    <div className="w-9 h-9 flex items-center justify-center relative flex-shrink-0">
-                      <Image
-                        src={tech.icon}
-                        alt=""
-                        width={40}
-                        height={40}
-                        className="w-full h-full object-contain grayscale-[0.55] opacity-90 group-hover:grayscale-0 group-hover:opacity-100 transition duration-300"
-                      />
-                    </div>
-                    <p className="text-[13px] font-medium text-cream break-words leading-tight">
-                      {tech.name}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          ))}
+                    <Image
+                      src={tech.icon}
+                      alt=""
+                      width={20}
+                      height={20}
+                      className="h-5 w-5 object-contain"
+                    />
+                    {tech.group}
+                  </span>
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

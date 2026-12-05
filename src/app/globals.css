@@ -2,7 +2,9 @@
 @import "@fontsource-variable/geist-mono";
 @import "@fontsource-variable/fraunces/full.css";
 @import "@fontsource-variable/fraunces/full-italic.css";
-@import "@fontsource-variable/noto-serif-devanagari";
+@import "@fontsource-variable/noto-sans-devanagari";
+@import "@fontsource/noto-sans-oriya/600.css";
+@import "@fontsource/noto-sans-bengali/600.css";
 @import 'tailwindcss';
 
 @theme inline {
@@ -252,9 +254,9 @@ body.cursor-disabled * {
 html.pl body::before { content: ""; position: fixed; inset: 0; z-index: 99998; background: #0C0B0A; }
 
 
-.devanagari {
-  font-family: 'Noto Serif Devanagari Variable', 'Noto Serif Devanagari', 'Mangal', serif;
-  font-weight: 500;
-  line-height: 1.7;
-  padding-block: 0.15em;
-}
+/* Footer name in other scripts. Noto Sans matches the Geist sans used for the English name
+   (Geist has no Indic glyphs). Add one .script-xx rule per language. */
+.script { line-height: 1.7; padding-block: 0.15em; font-weight: 600; letter-spacing: 0; }
+.script-hi { font-family: 'Noto Sans Devanagari Variable', 'Noto Sans Devanagari', 'Mangal', sans-serif; }
+.script-or { font-family: 'Noto Sans Oriya', 'Kalinga', sans-serif; }
+.script-bn { font-family: 'Noto Sans Bengali', 'Vrinda', sans-serif; }

@@ -32,12 +32,12 @@ Search the project for these placeholders: `Your Name`, `you@example.com`, `your
 
 | What | Where |
 |---|---|
-| Name, Hindi name (`nameHindi`, footer), email, location, time zone, tagline, rotating roles, social links, site URL | `src/lib/site.ts` (edit this first) |
+| Name, Footer names in other languages (`localizedNames`), email, location, time zone, tagline, rotating roles, social links, site URL | `src/lib/site.ts` (edit this first) |
 | Page title, description, keywords, social cards | `src/lib/metadata.ts` |
 | JSON-LD skills (`knowsAbout`) | `src/app/layout.tsx` |
 | About text, experience/education timeline | `src/components/sections/AboutMe.tsx` |
 | "How I work" services | `src/components/sections/Services.tsx` |
-| Tech stack list and icons | `src/components/sections/TechStack.tsx`, icons in `public/Services/` |
+| Tech stack (the big scrolling list; one name per tool, grouped by category) | `src/components/sections/TechStack.tsx`, icons in `public/Services/` |
 | Scrolling keywords strip | `src/components/sections/MarqueeStrip.tsx` |
 | Projects (text, links, stats, images) | `src/lib/projects.ts` |
 | Resume download | replace `public/resume.pdf` |
