@@ -6,6 +6,7 @@ import { gsap, ScrollTrigger, useGSAP } from '@/lib/gsap';
 import { useReducedMotion } from '@/lib/useReducedMotion';
 import { socials } from '@/lib/site';
 import AnimatedHeading from '@/components/ui/AnimateHeading';
+import AnimatedButton from '@/components/ui/AnimatedButton';
 
 export interface TechItem {
   name: string;
@@ -206,26 +207,17 @@ const TechStack = () => {
           <p className="max-w-[34ch] font-sans text-base leading-relaxed text-gray-soft md:text-lg">
             {descriptionText}
           </p>
-          <a
-            href={socials.github.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group/btn mt-2 inline-flex w-fit items-center justify-between gap-10 border border-cream/60 px-5 py-4 font-mono text-xs uppercase tracking-widest text-cream transition-colors duration-300 hover:border-accent hover:bg-accent hover:text-on-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent md:gap-14"
-          >
-            View GitHub
-            <svg
-              aria-hidden="true"
-              width="14"
-              height="14"
-              viewBox="0 0 14 14"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.4"
-              className="transition-transform duration-300 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"
-            >
-              <path d="M2 12 12 2M4.5 2H12v7.5" />
-            </svg>
-          </a>
+          <div className="mt-2">
+            <AnimatedButton
+              as="a"
+              href={socials.github.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              topText="VIEW GITHUB"
+              bottomText="SEE MY CODE ↗"
+              variant="primary"
+            />
+          </div>
         </div>
 
         <div

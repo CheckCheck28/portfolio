@@ -27,8 +27,8 @@ const useHoverPreview = (containerRef?: React.RefObject<HTMLDivElement | null>) 
     floatingRef.current = el;
     if (!el) return;
     gsap.set(el, {
-      xPercent: -50,
-      yPercent: -50,
+      xPercent: 0,
+      yPercent: 0,
       x: -1000,
       y: -1000,
       scale: 0,
@@ -678,7 +678,7 @@ export default function ProjectsPage() {
         >
           <div
             ref={setInnerRef}
-            className="w-[420px] xl:w-[460px] rounded-2xl overflow-hidden shadow-2xl bg-surface-mid"
+            className="w-[340px] xl:w-[380px] rounded-2xl overflow-hidden shadow-2xl bg-surface-mid"
             style={{
               aspectRatio: '16 / 10',
               willChange: 'transform',
@@ -707,7 +707,7 @@ export default function ProjectsPage() {
                         src={imgUrl}
                         alt={project.title}
                         fill
-                        sizes="480px"
+                        sizes="400px"
                         className="object-cover object-top"
                       />
                     </div>
