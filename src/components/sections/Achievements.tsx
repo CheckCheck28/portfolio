@@ -108,9 +108,9 @@ const Services = () => {
     <section
       id="services"
       ref={sectionRef}
-      className="min-h-screen bg-ink text-light pt-20 pb-10 md:pt-32 md:pb-20 px-6 sm:px-8 md:px-12 lg:px-16 overflow-hidden"
+      className="min-h-screen bg-ink text-light overflow-hidden"
     >
-      <div className="max-w-7xl mx-auto">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 md:px-12 lg:px-16 pt-20 pb-10 md:pt-32 md:pb-20 border-y border-white/10">
         <div className="mb-10 md:mb-20">
           <AnimatedHeading
             words={headingWords}
