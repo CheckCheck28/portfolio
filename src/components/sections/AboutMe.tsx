@@ -47,96 +47,44 @@ const About = () => {
   const aboutMeText = `Hello, I am Archit. I am a first-year Electrical Engineering undergraduate at IIT Bhilai, originally from Kataka.\n\nI do some competitive programming in my free time and growing up on the coast of Odisha sparked my interest in meteorological modeling. Plus, I am doing some AI/ML stuff too.\n\nRight now, I am exploring my life and finding new stuff to learn.`;
   const sectionRef = useRef<HTMLDivElement>(null);
   const tableRef = useRef<HTMLDivElement>(null);
-  const pathRef = useRef<SVGPathElement>(null);
 
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
-      mm.add('(prefers-reduced-motion: no-preference)', () => {
-      gsap.fromTo(
-        '.about-image-wrapper',
-        { x: -60, opacity: 0 },
-        {
-          x: 0,
-          opacity: 1,
-          duration: 1.2,
-          ease: 'power3.out',
-          force3D: true,
-          scrollTrigger: {
-            trigger: '.about-image-wrapper',
-            start: 'top 85%',
-            toggleActions: 'play none none reverse',
-          },
-        },
-      );
+      const motionOk = '(prefers-reduced-motion: no-preference)';
 
-      const rows = gsap.utils.toArray<HTMLElement>('.cred-row');
-      rows.forEach((row, i) => {
-        const side = row.dataset.side === 'left' ? -1 : 1;
-        const dot = row.querySelector('.timeline-dot');
-        const connector = row.querySelector('.timeline-connector');
-        const content = row.querySelector('.timeline-content');
+      mm.add(motionOk, () => {
         gsap.fromTo(
-          row,
-          { opacity: 0 },
+          '.about-image-wrapper',
+          { x: -60, opacity: 0 },
           {
+            x: 0,
             opacity: 1,
-            duration: 0.65,
+            duration: 1.2,
             ease: 'power3.out',
-            delay: i * 0.07,
+            force3D: true,
             scrollTrigger: {
-              trigger: row,
-              start: 'top 90%',
-              once: true,
+              trigger: '.about-image-wrapper',
+              start: 'top 85%',
+              toggleActions: 'play none none reverse',
             },
           },
         );
-        if (content) {
+
+        const experienceWords = gsap.utils.toArray<HTMLElement>('.experience-word > span');
+        if (experienceWords.length) {
           gsap.fromTo(
-            content,
-            { x: side * 42, y: 18 },
+            experienceWords,
+            { yPercent: 120, rotate: 3 },
             {
-              x: 0,
-              y: 0,
-              duration: 0.8,
+              yPercent: 0,
+              rotate: 0,
+              duration: 1,
+              stagger: 0.12,
               ease: 'power4.out',
               scrollTrigger: {
-                trigger: row,
-                start: 'top 87%',
-                once: true,
-              },
-            },
-          );
-        }
-        if (dot) {
-          gsap.fromTo(
-            dot,
-            { scale: 0 },
-            {
-              scale: 1,
-              duration: 0.45,
-              ease: 'back.out(2.5)',
-              delay: 0.18,
-              scrollTrigger: {
-                trigger: row,
-                start: 'top 87%',
-                once: true,
-              },
-            },
-          );
-        }
-        if (connector) {
-          gsap.fromTo(
-            connector,
-            { scaleX: 0 },
-            {
-              scaleX: 1,
-              duration: 0.55,
-              delay: 0.1,
-              ease: 'power3.out',
-              scrollTrigger: {
-                trigger: row,
-                start: 'top 87%',
+                trigger: tableRef.current,
+                start: 'top 82%',
                 once: true,
               },
             },
@@ -144,40 +92,89 @@ const About = () => {
         }
       });
 
-      const experienceWords = gsap.utils.toArray<HTMLElement>('.experience-word > span');
-      if (experienceWords.length) {
-        gsap.fromTo(
-          experienceWords,
-          { yPercent: 120, rotate: 3 },
-          {
-            yPercent: 0,
-            rotate: 0,
-            duration: 1,
-            stagger: 0.12,
-            ease: 'power4.out',
-            scrollTrigger: {
-              trigger: tableRef.current,
-              start: 'top 82%',
-              once: true,
-            },
-          },
-        );
-      }
-
-      if (pathRef.current) {
-        const length = pathRef.current.getTotalLength();
-        gsap.set(pathRef.current, { strokeDasharray: length, strokeDashoffset: length });
-        gsap.to(pathRef.current, {
-          strokeDashoffset: 0,
-          duration: 2.2,
-          ease: 'power2.inOut',
-          scrollTrigger: {
-            trigger: tableRef.current,
-            start: 'top 75%',
-            once: true,
-          },
+      // Desktop: headings rise in, pills pop in slowly with scroll.
+      mm.add(`(min-width: 1024px) and ${motionOk}`, () => {
+        gsap.utils.toArray<HTMLElement>('.path-card').forEach((card) => {
+          const copy = card.querySelector('.path-copy');
+          const pill = card.querySelector('.path-pill');
+          if (copy) {
+            gsap.fromTo(
+              copy,
+              { y: 46, opacity: 0 },
+              {
+                y: 0,
+                opacity: 1,
+                duration: 0.9,
+                ease: 'power3.out',
+                scrollTrigger: { trigger: card, start: 'top 84%', once: true },
+              },
+            );
+          }
+          if (pill) {
+            // Tied to scroll (not time) so the pop is slow and follows the reader.
+            gsap.fromTo(
+              pill,
+              { scale: 0.5, opacity: 0, y: 28, transformOrigin: card.dataset.side === 'left' ? '12% 0%' : '88% 0%' },
+              {
+                scale: 1,
+                opacity: 1,
+                y: 0,
+                ease: 'back.out(1.6)',
+                scrollTrigger: {
+                  trigger: card,
+                  start: 'top 76%',
+                  end: 'top 38%',
+                  scrub: 1.2,
+                },
+              },
+            );
+          }
         });
-      }
+      });
+
+      // Phone / tablet: simple vertical timeline.
+      mm.add(`(max-width: 1023px) and ${motionOk}`, () => {
+        gsap.utils.toArray<HTMLElement>('.cred-row').forEach((row, i) => {
+          const dot = row.querySelector('.timeline-dot');
+          const content = row.querySelector('.timeline-content');
+          gsap.fromTo(
+            row,
+            { opacity: 0 },
+            {
+              opacity: 1,
+              duration: 0.65,
+              ease: 'power3.out',
+              delay: i * 0.07,
+              scrollTrigger: { trigger: row, start: 'top 90%', once: true },
+            },
+          );
+          if (content) {
+            gsap.fromTo(
+              content,
+              { x: 36, y: 18 },
+              {
+                x: 0,
+                y: 0,
+                duration: 0.8,
+                ease: 'power4.out',
+                scrollTrigger: { trigger: row, start: 'top 87%', once: true },
+              },
+            );
+          }
+          if (dot) {
+            gsap.fromTo(
+              dot,
+              { scale: 0 },
+              {
+                scale: 1,
+                duration: 0.45,
+                ease: 'back.out(2.5)',
+                delay: 0.18,
+                scrollTrigger: { trigger: row, start: 'top 87%', once: true },
+              },
+            );
+          }
+        });
       });
       return () => mm.revert();
     },
@@ -234,43 +231,60 @@ const About = () => {
               </h3>
             </div>
 
-            <div className="relative mx-auto max-w-6xl">
-              <div aria-hidden="true" className="absolute bottom-0 left-[7px] top-0 w-px bg-white/15 md:hidden" />
-              <svg aria-hidden="true" className="pointer-events-none absolute bottom-0 left-1/2 hidden h-full w-16 -translate-x-1/2 md:block" viewBox="0 0 64 1000" preserveAspectRatio="none">
-                <path
-                  ref={pathRef}
-                  d="M32 0 C25 84 39 164 32 250 C25 334 39 416 32 500 C25 584 39 666 32 750 C25 834 39 916 32 1000"
-                  fill="none"
-                  stroke="rgba(238, 242, 249, 0.28)"
-                  strokeWidth="1.5"
-                />
-              </svg>
-              <div className="flex flex-col gap-12 md:gap-20">
-                {CREDENTIALS.map((item, idx) => {
-                  const isLeft = idx % 2 === 0;
-                  return (
-                    <article key={item.title} data-side={isLeft ? 'left' : 'right'} className="cred-row reveal-hide relative grid grid-cols-[32px_1fr] gap-x-5 md:grid-cols-[1fr_96px_1fr] md:gap-x-0">
-                      <div className="relative order-1 md:col-start-2 md:row-start-1 md:justify-self-center">
-                        <span className="timeline-dot relative z-10 block h-[15px] w-[15px] rounded-full border-[3px] border-ink bg-cream" />
-                        <span aria-hidden="true" className={`timeline-connector absolute top-[7px] hidden h-px w-14 bg-white/25 md:block ${isLeft ? 'right-full origin-right' : 'left-full origin-left'}`} />
-                        <span className={`absolute top-7 hidden md:block whitespace-nowrap font-mono text-[11px] uppercase tracking-[0.2em] text-warm-light ${isLeft ? 'left-0 md:right-7 md:left-auto md:text-right' : 'left-0 md:left-7'}`}>
-                          {item.year}
-                        </span>
-                      </div>
+            {/* Desktop: alternating left / right cards */}
+            <div className="mx-auto hidden max-w-6xl flex-col gap-16 lg:flex xl:gap-20">
+              {CREDENTIALS.map((item, idx) => {
+                const isLeft = idx % 2 === 0;
+                return (
+                  <div
+                    key={item.title}
+                    data-side={isLeft ? 'left' : 'right'}
+                    className={`path-card w-[58%] ${isLeft ? 'text-left' : 'ml-auto text-right'}`}
+                  >
+                    <div className="path-copy">
+                      <span className="font-mono text-[11px] uppercase tracking-[0.24em] text-warm-light">
+                        {item.type} · {item.year}
+                      </span>
+                      <h4 className="mt-3 font-display text-[clamp(1.6rem,3.5vw,3.5rem)] font-semibold uppercase leading-[0.92] tracking-[-0.04em] text-accent">
+                        {item.title}
+                      </h4>
+                    </div>
+                    <div
+                      className={`path-pill relative z-10 -mt-2 w-fit max-w-[28rem] rounded-[2rem] border border-accent/40 bg-surface-card/95 px-6 py-4 text-left shadow-[0_18px_50px_-28px_rgba(0,0,0,0.9)] backdrop-blur ${
+                        isLeft ? 'ml-[14%]' : 'ml-auto mr-[14%]'
+                      }`}
+                    >
+                      <p className="font-mono text-xs leading-relaxed text-cream">{item.organization}</p>
+                      {item.stat && <p className="mt-2 font-sans text-sm leading-relaxed text-warm-light">{item.stat}</p>}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
 
-                      <div className={`timeline-content order-2 pt-8 md:row-start-1 md:pt-8 md:p-8 md:rounded-[2rem] md:border md:border-white/[0.07] md:bg-surface-card/80 md:shadow-[0_24px_60px_-34px_rgba(0,0,0,0.9)] ${isLeft ? 'md:col-start-1 md:mr-12 md:text-right' : 'md:col-start-3 md:ml-12'}`}>
-                        <span className="font-mono text-[11px] uppercase tracking-[0.24em] text-accent">{item.type}<span className="md:hidden text-warm-light"> · {item.year}</span></span>
-                        <h4 className="mt-4 font-display text-[clamp(1.6rem,3.2vw,3.1rem)] font-semibold tracking-[-0.035em] leading-[1] text-cream">
-                          {item.title}
-                        </h4>
-                        <div className={`mt-6 border-t border-white/10 pt-4 ${isLeft ? 'md:ml-auto md:max-w-md' : 'md:max-w-md'}`}>
-                          <p className="font-mono text-xs leading-relaxed text-gray-soft">{item.organization}</p>
-                          {item.stat && <p className="mt-3 font-sans text-sm leading-relaxed text-warm-light">{item.stat}</p>}
-                        </div>
+            {/* Phone / tablet: vertical timeline */}
+            <div className="relative mx-auto max-w-2xl lg:hidden">
+              <div aria-hidden="true" className="absolute bottom-0 left-[7px] top-0 w-px bg-white/15" />
+              <div className="flex flex-col gap-12">
+                {CREDENTIALS.map((item) => (
+                  <article key={item.title} className="cred-row reveal-hide relative grid grid-cols-[32px_1fr] gap-x-5">
+                    <div className="relative">
+                      <span className="timeline-dot relative z-10 block h-[15px] w-[15px] rounded-full border-[3px] border-ink bg-accent" />
+                    </div>
+                    <div className="timeline-content pt-0">
+                      <span className="font-mono text-[11px] uppercase tracking-[0.24em] text-accent">
+                        {item.type}<span className="text-warm-light"> · {item.year}</span>
+                      </span>
+                      <h4 className="mt-3 font-display text-[clamp(1.6rem,6vw,2.4rem)] font-semibold uppercase leading-[0.95] tracking-[-0.035em] text-cream">
+                        {item.title}
+                      </h4>
+                      <div className="mt-5 w-fit max-w-full rounded-[1.6rem] border border-accent/40 bg-surface-card/95 px-5 py-4">
+                        <p className="font-mono text-xs leading-relaxed text-cream">{item.organization}</p>
+                        {item.stat && <p className="mt-2 font-sans text-sm leading-relaxed text-warm-light">{item.stat}</p>}
                       </div>
-                    </article>
-                  );
-                })}
+                    </div>
+                  </article>
+                ))}
               </div>
             </div>
           </div>
