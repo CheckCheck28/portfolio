@@ -21,7 +21,7 @@ export const site = {
   timeZoneLabel: 'Bhubaneswar, IST',
   url: 'https://your-domain.example.com',
   jobTitle: 'Student',
-  tagline: 'Bachelor of Technology in Electrical Engineering at Indian Institute of Technology, Bhilai.',
+  tagline: 'Currently pursuing Bachelor of Technology in Electrical Engineering at Indian Institute of Technology, Bhilai.',
   roles: [
     'Electrical Engineering',
     'Machine Learning and Artificial Intelligence',
@@ -30,20 +30,20 @@ export const site = {
   ],
 } as const;
 
-export type SocialKey = 'github' | 'linkedin' | 'instagram' | 'source';
+export type SocialKey = 'github' | 'linkedin' | 'codeforces' | 'leetcode';
 
 export const socials: Record<SocialKey, { label: string; href: string }> = {
-  github: { label: 'GitHub', href: 'https://github.com/your-username' },
-  linkedin: { label: 'LinkedIn', href: 'https://linkedin.com/in/your-username' },
-  instagram: { label: 'Instagram', href: 'https://instagram.com/your-username' },
-  source: { label: 'Source Code', href: 'https://github.com/your-username/your-portfolio-repo' },
+  github: { label: 'GitHub', href: 'https://github.com/CheckCheck28' },
+  linkedin: { label: 'LinkedIn', href: 'https://www.linkedin.com/in/archit-pasayat857/' },
+  codeforces: { label: 'Codeforces', href: 'https://codeforces.com/profile/Blaze_Dragon123' },
+  leetcode: { label: 'LeetCode', href: 'https://leetcode.com/u/BlazingGun111/' },
 };
 
 export const socialList: Array<{ label: string; href: string }> = [
   socials.linkedin,
-  socials.instagram,
+  socials.codeforces,
   socials.github,
-  socials.source,
+  socials.leetcode,
 ];
 
 export const navLinks = [

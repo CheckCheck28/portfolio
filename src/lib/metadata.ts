@@ -2,8 +2,9 @@ import { Metadata } from 'next';
 import { site } from '@/lib/site';
 
 const title = `${site.name} | ${site.jobTitle}`;
-const description = `${site.name} is a ${site.jobTitle.toLowerCase()} based in ${site.location}. Replace this with a short sentence about the kind of work you do.`;
-const shortDescription = `${site.jobTitle} based in ${site.location}. Replace this with a short summary of what you build.`;
+//Description for SEO and social media sharing.
+const description = `${site.name} is a ${site.jobTitle.toLowerCase()} based in ${site.location}. This is the personal portfolio of ${site.name}, showcasing their work, skills, and projects. Explore the site to learn more about ${site.name}'s work and their contributions to the field of Electrical Engineering.`;
+const shortDescription = `${site.jobTitle} based in ${site.location}. This is the personal portfolio of ${site.name}, showcasing their work, skills, and projects. Explore the site to learn more about ${site.name}. `;
 
 export const siteMetadata: Metadata = {
   title: {
@@ -13,9 +14,22 @@ export const siteMetadata: Metadata = {
   description,
   keywords: [
     site.name,
-    'Web Developer',
-    'Full Stack Developer',
+    'Research',
+    'Electrical Engineering',
     'Portfolio',
+    'Machine Learning',
+    'Artificial Intelligence',
+    'Algorithms',
+    'Data Structures',
+    'Open Source',
+    'Bhubaneswar',
+    'Bhilai',
+    'Kolkata',
+    'Mumbai',
+    'Navi Mumbai',
+    'Pune',
+    'Raipur',
+    'India',
     // Add your own keywords here, e.g. 'React', 'Next.js', 'Node.js'
   ],
   authors: [{ name: site.name }],

@@ -257,18 +257,18 @@ const FullscreenMenu: React.FC<FullscreenMenuProps> = ({ isOpen, onClose, handle
 
       tl.to(backdropRef.current, {
         opacity: 1,
-        duration: 0.5,
+        duration: 0.3,
         ease: 'power2.out',
       }, 0)
         .to(menuRef.current, {
           xPercent: 0,
           x: 0,
-          duration: 0.8,
+          duration: 0.5,
           ease: 'menuEase',
         }, 0)
         .to(curveStateRef.current, {
           cx: 100,
-          duration: 0.8,
+          duration: 0.5,
           ease: 'menuEase',
           onUpdate: () => {
             if (curvePath) {
@@ -281,18 +281,18 @@ const FullscreenMenu: React.FC<FullscreenMenuProps> = ({ isOpen, onClose, handle
         }, 0)
         .to(lineTopRef.current, {
           scaleX: 1,
-          duration: 0.6,
+          duration: 0.4,
           ease: 'menuEase',
         }, 0.1)
         .to(lineBotRef.current, {
           scaleX: 1,
-          duration: 0.6,
+          duration: 0.4,
           ease: 'menuEase',
         }, 0.15)
         .to(metaRef.current, {
           y: 0,
           opacity: 1,
-          duration: 0.6,
+          duration: 0.4,
           ease: 'menuEase',
         }, 0.25);
 
@@ -300,9 +300,9 @@ const FullscreenMenu: React.FC<FullscreenMenuProps> = ({ isOpen, onClose, handle
         tl.to(link, {
           x: 0,
           opacity: 1,
-          duration: 0.8,
+          duration: 0.45,
           ease: 'menuEase',
-        }, 0.05 * i);
+        }, 0.03 * i);
       });
     } else {
       const tl = gsap.timeline({
@@ -321,20 +321,20 @@ const FullscreenMenu: React.FC<FullscreenMenuProps> = ({ isOpen, onClose, handle
         tl.to(link, {
           x: 80,
           opacity: 0,
-          duration: 0.4,
+          duration: 0.25,
           ease: 'power3.in',
-        }, 0.02 * i);
+        }, 0.01 * i);
       });
 
       tl.to(menuRef.current, {
         xPercent: 100,
         x: 100,
-        duration: 0.8,
+        duration: 0.5,
         ease: 'menuEase',
-      }, 0.1)
+      }, 0.05)
         .to(curveStateRef.current, {
           cx: -100,
-          duration: 0.8,
+          duration: 0.5,
           ease: 'menuEase',
           onUpdate: () => {
             if (curvePath) {
@@ -344,28 +344,28 @@ const FullscreenMenu: React.FC<FullscreenMenuProps> = ({ isOpen, onClose, handle
               );
             }
           },
-        }, 0.1)
+        }, 0.05)
         .to(lineTopRef.current, {
           scaleX: 0,
-          duration: 0.4,
+          duration: 0.25,
           ease: 'power3.in',
         }, 0)
         .to(lineBotRef.current, {
           scaleX: 0,
-          duration: 0.4,
+          duration: 0.25,
           ease: 'power3.in',
         }, 0)
         .to(metaRef.current, {
           y: 20,
           opacity: 0,
-          duration: 0.3,
+          duration: 0.2,
           ease: 'power2.in',
         }, 0)
         .to(backdropRef.current, {
           opacity: 0,
-          duration: 0.4,
+          duration: 0.25,
           ease: 'power2.inOut',
-        }, 0.2);
+        }, 0.1);
     }
   }, [isOpen]);
 
@@ -490,7 +490,7 @@ const FullscreenMenu: React.FC<FullscreenMenuProps> = ({ isOpen, onClose, handle
             </div>
 
             <div className="flex gap-4 md:gap-6 justify-start flex-wrap">
-              {[socials.github, socials.source, socials.linkedin].map((s) => (
+              {[socials.github, socials.linkedin].map((s) => (
                 <Magnetic key={s.label} strength={0.3}>
                   <a
                     href={s.href}

@@ -20,8 +20,13 @@ const personJsonLd = {
   jobTitle: site.jobTitle,
   email: `mailto:${site.email}`,
   image: `${site.url}/icon-512.png`,
-  sameAs: [socials.github.href, socials.linkedin.href, socials.instagram.href],
-  knowsAbout: ['Skill One', 'Skill Two', 'Skill Three'],
+  sameAs: [
+    socials.github.href,
+    socials.linkedin.href,
+    socials.codeforces.href,
+    socials.leetcode.href,
+  ],
+  knowsAbout: ['Electrical Engineering', 'Machine Learning', 'Artificial Intelligence', 'Algorithms', 'Data Structures'],
 };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

@@ -8,30 +8,30 @@ import Portrait from '@/components/canvas/Portrait';
 
 const CREDENTIALS = [
   {
-    year: '20XX',
-    title: 'Your Job Title or Internship',
-    organization: 'Company Name, City',
-    type: 'Industry',
+    year: '2026-27',
+    title: 'Research Intern',
+    organization: 'IMPACT Lab, IIT Patna',
+    type: 'Internship',
   },
   {
-    year: '20XX',
-    title: 'Award, Test or Recognition',
-    organization: 'Awarding Organization',
-    stat: 'Result or ranking',
+    year: '2026-30',
+    title: 'B.Tech in Electrical Engineering ',
+    organization: 'Indian Institute of Technology, Bhilai',
+    stat: 'XX CGPA (ongoing)',
+    type: 'Education',
+  },
+    {
+    year: '2026',
+    title: 'NIUS (Physics)',
+    organization: 'HBCSE-TIFR, Mumbai',
+    stat: 'Selected among top 70 undergraduate students in India for Physics research',
     type: 'Recognition',
   },
   {
-    year: '20XX-XX',
-    title: 'Course or Certification Name',
-    organization: 'Training Provider, City',
-    stat: 'Topics covered',
-    type: 'Certification',
-  },
-  {
-    year: '20XX-XX',
-    title: 'Your Degree',
-    organization: 'Your University',
-    stat: 'GPA or honors (optional)',
+    year: '2025-26',
+    title: 'B.Tech in Electrical Engineering',
+    organization: 'National Institute of Technology, Durgapur',
+    stat: '8.97 CGPA, Dropped out',
     type: 'Education',
   },
 ];
@@ -41,12 +41,10 @@ const About = () => {
     { t: "Who's" },
     { t: 'behind', serif: true },
     { t: 'the' },
-    { t: 'code' },
+    { t: 'screen' },
   ];
-  const descriptionText =
-    "One sentence that sums up who you are and what you like building.";
-  const aboutMeText = `Hello, I am [Your Name]. Write a short introduction here: who you are, where you are based, and what you do.\n\nWrite a second paragraph about how you learned, what you enjoy working on, or the kind of problems you like solving.\n\nWrite a third paragraph about what you are doing now and what you are looking for, such as new roles, freelance work or collaborations.`;
-
+  const descriptionText ="Electrical Engineering undergraduate experimenting with stuff.";
+  const aboutMeText = `Hello, I am Archit. I am a first-year Electrical Engineering undergraduate at IIT Bhilai, originally from Kataka.\n\nI do some competitive programming in my free time and growing up on the coast of Odisha sparked my interest in meteorological modeling. Plus, I am doing some AI/ML stuff too.\n\nRight now, I am exploring my life and finding new stuff to learn.`;
   const sectionRef = useRef<HTMLDivElement>(null);
   const tableRef = useRef<HTMLDivElement>(null);
   const pathRef = useRef<SVGPathElement>(null);
