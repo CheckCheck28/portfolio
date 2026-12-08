@@ -410,7 +410,7 @@ function MobileSnapProjects({ projects, router }: MobileSnapProjectsProps) {
 
 export default function ProjectsPage() {
   const router = useRouter();
-  const projects = getAllProjects();
+  const projects = getAllProjects().slice(0,6);
   const containerRef = useRef<HTMLDivElement>(null);
   const sliderReelRef = useRef<HTMLDivElement>(null);
   const activeIndexRef = useRef<number>(-1);
