@@ -120,11 +120,16 @@ const TechStack = () => {
       let focusY = 0;
       let travel = 1;
       let height = 1;
+      let itemH = 1;
       let active = -1;
+
+      // Blur strength for items far from the focus line (smaller on phones).
+      const maxBlur = () => (window.innerWidth < 768 ? 6 : 12);
 
       // Where each item sits inside the list, and where the "focus line" is.
       const measure = () => {
         height = viewport.clientHeight;
+        itemH = items[0]?.offsetHeight || 1;
         focusY = height * 0.42;
         centers = items.map((el) => el.offsetTop + el.offsetHeight / 2);
         travel = Math.max(1, centers[centers.length - 1] - centers[0]);
@@ -135,7 +140,12 @@ const TechStack = () => {
         const y = focusY - centers[0] - progress * travel;
         list.style.transform = `translate3d(0, ${y}px, 0)`;
 
+        // Items within ~one row of the focus line stay crisp; past that they
+        // fade and blur the further they are, both above and below it.
         const reach = height * 0.5;
+        const sharp = itemH * 1.1;
+        const span = Math.max(1, reach - sharp);
+        const blurMax = maxBlur();
         let nearest = 0;
         let nearestDist = Infinity;
         items.forEach((el, i) => {
@@ -144,7 +154,11 @@ const TechStack = () => {
             nearestDist = dist;
             nearest = i;
           }
-          el.style.opacity = Math.max(0.06, 1 - dist / reach).toFixed(3);
+          const t = Math.min(1, Math.max(0, (dist - sharp) / span));
+          el.style.opacity = Math.max(0.06, 1 - t * 0.94).toFixed(3);
+          // Steps of 0.5px keep repaints down while scrolling.
+          const blur = Math.round(t * blurMax * 2) / 2;
+          el.style.filter = blur > 0 ? `blur(${blur}px)` : 'none';
         });
 
         if (nearest !== active) {
