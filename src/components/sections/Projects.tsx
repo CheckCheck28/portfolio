@@ -34,7 +34,7 @@ const useHoverPreview = (containerRef?: React.RefObject<HTMLDivElement | null>) 
       scale: 0,
       opacity: 0,
       rotation: 0,
-      transformOrigin: 'center center',
+      transformOrigin: 'top left',
     });
     el.style.visibility = 'hidden';
   }, []);
