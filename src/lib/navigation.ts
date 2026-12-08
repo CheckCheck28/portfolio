@@ -10,8 +10,8 @@ export const getSectionElement = (targetId: string): HTMLElement | null => {
   if (id === 'about') {
     return document.getElementById('about-section-wrapper') || document.getElementById('about');
   }
-  if (id === 'services' || id === 'whatido') {
-    return document.getElementById('services');
+  if (id === 'achievements' || id === 'services' || id === 'whatido') {
+    return document.getElementById('achievements') || document.getElementById('services');
   }
   if (id === 'projects' || id === 'work') {
     return document.getElementById('projects');

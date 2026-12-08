@@ -49,7 +49,7 @@ export const socialList: Array<{ label: string; href: string }> = [
 export const navLinks = [
   { name: 'Home', href: '/#top', menuOnly: true },
   { name: 'About', href: '/#about' },
-  { name: 'Services', href: '/#services' },
+  { name: 'Achievements', href: '/#achievements' },
   { name: 'Work', href: '/#projects' },
   { name: 'Contact', href: '/#contact' },
 ] as const;

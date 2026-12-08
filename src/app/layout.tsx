@@ -1,4 +1,5 @@
 import type { Viewport } from 'next';
+// @ts-ignore CSS side-effect import is handled by Next.js
 import './globals.css';
 import ClientLayout from './ClientLayout';
 import { siteMetadata } from '@/lib/metadata';
