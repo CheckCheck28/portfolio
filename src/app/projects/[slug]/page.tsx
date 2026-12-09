@@ -16,6 +16,8 @@ export async function generateMetadata({ params }: PageProps) {
   }
   return {
     title: project.title,
+    // Placeholder pages stay out of search results until they have real content.
+    ...(project.placeholder ? { robots: { index: false, follow: true } } : {}),
     description: project.description,
     openGraph: {
       title: `${project.title} | ${site.name}`,

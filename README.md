@@ -1,7 +1,6 @@
 # Portfolio Template
 
-A personal portfolio built with Next.js 15, React 19, Tailwind CSS v4, GSAP and Lenis. All personal content is placeholder text: replace it with your own.
-
+A personal portfolio built with Next.js 15, React 19, Tailwind CSS v4, GSAP and Lenis.
 ## Features
 
 - Cinematic intro loader (plays once per 12 hours, skipped for reduced-motion users)
@@ -27,8 +26,6 @@ Open http://localhost:3000.
 Other commands: `npm run build`, `npm run start`, `npm run lint`, `npm run format`.
 
 ## Make it yours
-
-Search the project for these placeholders: `Your Name`, `you@example.com`, `your-domain.example.com`, `your-username`, `Project 1 Title`, `20XX`.
 
 | What | Where |
 |---|---|

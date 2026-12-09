@@ -14,7 +14,7 @@ const STACK_SHRINK = 0.04;
 // Colour of the right-hand half of each card; cycles if you add more cards.
 const CARD_TINTS = ['bg-accent', 'bg-gold', 'bg-accent-light'];
 
-const Services = () => {
+const Achievements = () => {
   const sectionRef = useRef<HTMLDivElement>(null);
   const servicesRef = useRef<(HTMLDivElement | null)[]>([]);
 
@@ -58,55 +58,66 @@ const Services = () => {
   }, []);
 
   const headingWords = [
-    { t: 'How' },
-    { t: 'I' },
-    { t: 'work', serif: true },
+    { t: 'Awards' },
+    { t: 'and' },
+    { t: 'honors', serif: true },
   ];
   const descriptionText =
-    "A short sentence describing the kinds of work you take on.";
+    'Exam results, hackathon placements, competitive programming and the events I help organise.';
 
   const services = [
     {
       id: '01',
-      title: 'Service One',
-      aside: 'A short tagline for this service.',
+      title: 'JEE Advanced 2026',
+      aside: 'Top 1% in India.',
       description:
-        'Describe the first service you offer in two or three sentences. Say what you do and what the client gets.',
+        'I ranked around AIR 10,000 in JEE Advanced 2026, after placing in the 98.6th percentile in JEE Main 2025 among more than 1.4 million candidates. That result took me to IIT Bhilai.',
       items: [
-        'Key point or deliverable one',
-        'Key point or deliverable two',
-        'Key point or deliverable three',
+        'JEE Advanced 2026: Top 1% (AIR ~10,000)',
+        'JEE Main 2025: 98.6 percentile',
+        'Joined IIT Bhilai in July 2026',
       ],
     },
     {
       id: '02',
-      title: 'Service Two',
-      aside: 'A short tagline for this service.',
+      title: 'Hackathons',
+      aside: 'Runner-up and nominated.',
       description:
-        'Describe the second service you offer in two or three sentences. Say what you do and what the client gets.',
+        'I took second place at Epoch, the machine learning hackathon run by the IEEE Student Branch at NIT Durgapur, with a network intrusion detector. In 2026 my cyclone forecasting entry cleared the campus round of Smart India Hackathon.',
       items: [
-        'Key point or deliverable one',
-        'Key point or deliverable two',
-        'Key point or deliverable three',
+        'Epoch ML hackathon: 2nd place (runner-up)',
+        'Smart India Hackathon 2026: Cleared internal hackathon',,
       ],
     },
     {
       id: '03',
-      title: 'Service Three',
-      aside: 'A short tagline for this service.',
+      title: 'Organising events',
+      aside: 'Events for hundreds of students.',
       description:
-        'Describe the third service you offer in two or three sentences. Say what you do and what the client gets.',
+        'I helped in running Major League Hacking events with OpenLake at IIT Bhilai, handling logistics, track planning and execution. Before that I helped plan workshops, guest lectures and competitions for the IEEE Student Branch at NIT Durgapur.',
       items: [
-        'Key point or deliverable one',
-        'Key point or deliverable two',
-        'Key point or deliverable three',
+        'OpenLake, IIT Bhilai: 150+ hackathon participants',
+        'IEEE Student Branch, NIT Durgapur: 200+ attendees',
+        'Workshops, guest lectures and competitions',
+      ],
+    },
+    {
+      id: '04',
+      title: 'Competitive programming',
+      aside: 'Rated 1200 on Codeforces and 1600 on LeetCode.',
+      description:
+        'I solve algorithmic problems on Codeforces and LeetCode, which is where my data structures and algorithms practice comes from. My profiles on both platforms are linked in the footer.',
+      // TODO: replace the handle lines with your current ratings, e.g. 'Codeforces: Specialist (1450)'.
+      items: [
+        'Codeforces: Blaze_Dragon123',
+        'LeetCode: BlazingGun111',,
       ],
     },
   ];
 
   return (
     <section
-      id="services"
+      id="achievements"
       ref={sectionRef}
       className="min-h-screen bg-ink text-light overflow-hidden"
     >
@@ -193,4 +204,4 @@ const Services = () => {
   );
 };
 
-export default Services;
+export default Achievements;

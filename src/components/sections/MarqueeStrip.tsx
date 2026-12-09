@@ -9,7 +9,13 @@ export default function MarqueeStrip() {
   const track1Ref = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
 
-  const items = ['Keyword One', 'Keyword Two', 'Keyword Three', 'Keyword Four', 'Keyword Five'];
+  const items = [
+    'Machine Learning',
+    'Cyclone Forecasting',
+    'Electrical Engineering',
+    'Competitive Programming',
+    'Open to Internships',
+  ];
 
   useEffect(() => {
     if (reduced) return;

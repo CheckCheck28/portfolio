@@ -5,7 +5,7 @@ import { site } from '@/lib/site';
 const LAST_UPDATED = new Date('2026-11-13');
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const projects = getAllProjects().map((p) => ({
+  const projects = getAllProjects().filter((p) => !p.placeholder).map((p) => ({
     url: `${site.url}/projects/${p.slug}`,
     lastModified: LAST_UPDATED,
     changeFrequency: 'monthly' as const,

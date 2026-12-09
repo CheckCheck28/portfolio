@@ -77,7 +77,7 @@ const StampBadge = ({ onClick }: { onClick: () => void }) => (
           style={{ fontSize: '15.5px', letterSpacing: '0.305em' }}
         >
           <textPath href="#stamp-circle">
-            AVAILABLE FOR WORK • LET&apos;S BUILD • 
+            OPEN TO INTERNSHIPS • LET&apos;S TALK • 
           </textPath>
         </text>
       </svg>

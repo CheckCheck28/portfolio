@@ -26,7 +26,7 @@ const personJsonLd = {
     socials.codeforces.href,
     socials.leetcode.href,
   ],
-  knowsAbout: ['Electrical Engineering', 'Machine Learning', 'Artificial Intelligence', 'Algorithms', 'Data Structures'],
+  knowsAbout: ['Electrical Engineering', 'Machine Learning', 'Cyclone Forecasting', 'Time Series Forecasting', 'Algorithms', 'Data Structures'],
 };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
