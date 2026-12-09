@@ -130,6 +130,15 @@ export default function ProjectDetails({ project }: { project: Project }) {
           )}
         </header>
 
+        {project.placeholder && (
+          <div className="mb-10 sm:mb-14 md:mb-20 border border-white/10 bg-surface-card px-5 py-6 sm:px-8 sm:py-8">
+            <p className="font-mono text-xs uppercase tracking-widest text-gold mb-3">Coming soon</p>
+            <p className="max-w-2xl font-sans text-base sm:text-lg leading-relaxed text-light/80">
+              This page is a placeholder. The full write-up of this work will be added here once it is ready.
+            </p>
+          </div>
+        )}
+
         {project.images && project.images.length > 0 && (
           <div className="mb-10 sm:mb-14 md:mb-20">
             <div className="relative">
@@ -155,7 +164,8 @@ export default function ProjectDetails({ project }: { project: Project }) {
           </div>
         )}
 
-        <div className="flex flex-col md:grid md:grid-cols-12 gap-2 sm:gap-3 md:gap-8 mb-8 sm:mb-12 md:mb-20">
+        {project.overview && (
+          <div className="flex flex-col md:grid md:grid-cols-12 gap-2 sm:gap-3 md:gap-8 mb-8 sm:mb-12 md:mb-20">
           <div className="md:col-span-10">
             <ScrollWordReveal
               text={project.overview}
@@ -164,8 +174,10 @@ export default function ProjectDetails({ project }: { project: Project }) {
             />
           </div>
         </div>
+        )}
 
-        <div className="flex flex-col md:grid md:grid-cols-12 gap-2 sm:gap-3 md:gap-8 mb-8 sm:mb-12 md:mb-20">
+        {project.architecture && (
+          <div className="flex flex-col md:grid md:grid-cols-12 gap-2 sm:gap-3 md:gap-8 mb-8 sm:mb-12 md:mb-20">
           <div className="md:col-span-10">
             <ScrollWordReveal
               text={project.architecture}
@@ -174,8 +186,10 @@ export default function ProjectDetails({ project }: { project: Project }) {
             />
           </div>
         </div>
+        )}
 
-        <div className="flex flex-col md:grid md:grid-cols-12 gap-2 sm:gap-3 md:gap-8 mb-10 sm:mb-14 md:mb-20">
+        {project.implementation && (
+          <div className="flex flex-col md:grid md:grid-cols-12 gap-2 sm:gap-3 md:gap-8 mb-10 sm:mb-14 md:mb-20">
           <div className="md:col-span-10">
             <ScrollWordReveal
               text={project.implementation}
@@ -184,8 +198,10 @@ export default function ProjectDetails({ project }: { project: Project }) {
             />
           </div>
         </div>
+        )}
 
-        <div className="mb-12 sm:mb-16 md:mb-24">
+        {project.myRole.length > 0 && (
+          <div className="mb-12 sm:mb-16 md:mb-24">
           <AnimatedHeading
             words={[{ t: 'What' }, { t: 'I', serif: false }, { t: 'built', serif: true }]}
             showLine={false}
@@ -207,6 +223,7 @@ export default function ProjectDetails({ project }: { project: Project }) {
             ))}
           </ul>
         </div>
+        )}
 
         {project.images && project.images.length > 1 && (
           <div className="flex flex-col gap-6 sm:gap-10 md:gap-16 mb-14 sm:mb-18 md:mb-28">
@@ -246,7 +263,8 @@ export default function ProjectDetails({ project }: { project: Project }) {
           </div>
         )}
 
-        <div className="mb-12 sm:mb-16 md:mb-20">
+        {project.tech.length > 0 && (
+          <div className="mb-12 sm:mb-16 md:mb-20">
           <p className="font-mono text-xs uppercase tracking-widest text-warm-light mb-3 sm:mb-5">Built with</p>
           <div className="flex flex-wrap gap-2">
             {project.tech?.map((t) => (
@@ -259,6 +277,7 @@ export default function ProjectDetails({ project }: { project: Project }) {
             ))}
           </div>
         </div>
+        )}
 
         <nav aria-label="Project navigation" className="grid grid-cols-1 md:grid-cols-2 border-t border-white/[0.08] mb-12 sm:mb-16">
           {prev && (

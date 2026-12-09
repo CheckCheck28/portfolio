@@ -13,13 +13,13 @@ export const site = {
     { lang: 'bn', text: 'অর্চ্চিত পশায়ত' },
   ],
   handle: 'architpasayat',
-  brand: 'architpasayat.dev',
+  brand: 'ap28folio.vercel.app',
   email: 'architpasayat28@gmail.com',
   location: 'Odisha, India',
   // IANA time zone for the footer clock, e.g. 'America/New_York', 'Europe/London', 'Asia/Kolkata'
   timeZone: 'Asia/Kolkata',
   timeZoneLabel: 'Bhubaneswar, IST',
-  url: 'https://your-domain.example.com',
+  url: 'https://ap28folio.vercel.app',
   jobTitle: 'Electrical Engineering Student',
   tagline: 'Currently pursuing Bachelor of Technology in Electrical Engineering at Indian Institute of Technology, Bhilai.',
   roles: [

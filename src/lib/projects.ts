@@ -20,6 +20,8 @@ export interface Project {
   hoverImage: string;
   github: string;
   liveUrl: string;
+  // True while a project page is just a placeholder: shows a "coming soon" note and is hidden from search engines.
+  placeholder?: boolean;
 }
 
 const projects: Project[] = [
@@ -90,6 +92,26 @@ const projects: Project[] = [
     hoverImage: '/Projects/network-intrusion-detection/1.webp',
     github: 'https://github.com/CheckCheck28/Network-Intrusion-detection-system',
     liveUrl: '',
+  },
+  {
+    id: 3,
+    slug: 'impact-lab',
+    title: 'IMPACT Lab',
+    type: 'Research internship, IIT Patna',
+    role: 'Research intern',
+    tech: [],
+    description:
+      'A research internship at the IMPACT Lab at IIT Patna, running through 2026-27. The full write-up is coming soon.',
+    overview: '',
+    architecture: '',
+    implementation: '',
+    stats: [],
+    myRole: [],
+    images: ['/Projects/impact-lab/1.webp'],
+    hoverImage: '/Projects/impact-lab/1.webp',
+    github: '',
+    liveUrl: '',
+    placeholder: true,
   },
 ];
 export function getAllProjects(): Project[] {

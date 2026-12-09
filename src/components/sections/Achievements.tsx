@@ -63,7 +63,7 @@ const Achievements = () => {
     { t: 'honors', serif: true },
   ];
   const descriptionText =
-    'Exam results, hackathon placements and the events I help organise.';
+    'Exam results, hackathon placements, competitive programming and the events I help organise.';
 
   const services = [
     {
@@ -86,8 +86,7 @@ const Achievements = () => {
         'I took second place at Epoch, the machine learning hackathon run by the IEEE Student Branch at NIT Durgapur, with a network intrusion detector. In 2026 my cyclone forecasting entry cleared the campus round of Smart India Hackathon.',
       items: [
         'Epoch ML hackathon: 2nd place (runner-up)',
-        'Smart India Hackathon 2026: campus round cleared',
-        'Nominated by the institute for the national round',
+        'Smart India Hackathon 2026: Cleared internal hackathon',,
       ],
     },
     {
@@ -95,11 +94,23 @@ const Achievements = () => {
       title: 'Organising events',
       aside: 'Events for hundreds of students.',
       description:
-        'I help run Major League Hacking events with OpenLake at IIT Bhilai, handling logistics, track planning and execution. Before that I helped plan workshops, guest lectures and competitions for the IEEE Student Branch at NIT Durgapur.',
+        'I helped in running Major League Hacking events with OpenLake at IIT Bhilai, handling logistics, track planning and execution. Before that I helped plan workshops, guest lectures and competitions for the IEEE Student Branch at NIT Durgapur.',
       items: [
         'OpenLake, IIT Bhilai: 150+ hackathon participants',
         'IEEE Student Branch, NIT Durgapur: 200+ attendees',
         'Workshops, guest lectures and competitions',
+      ],
+    },
+    {
+      id: '04',
+      title: 'Competitive programming',
+      aside: 'Rated 1200 on Codeforces and 1600 on LeetCode.',
+      description:
+        'I solve algorithmic problems on Codeforces and LeetCode, which is where my data structures and algorithms practice comes from. My profiles on both platforms are linked in the footer.',
+      // TODO: replace the handle lines with your current ratings, e.g. 'Codeforces: Specialist (1450)'.
+      items: [
+        'Codeforces: Blaze_Dragon123',
+        'LeetCode: BlazingGun111',,
       ],
     },
   ];
