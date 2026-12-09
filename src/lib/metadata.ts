@@ -3,8 +3,8 @@ import { site } from '@/lib/site';
 
 const title = `${site.name} | ${site.jobTitle}`;
 //Description for SEO and social media sharing.
-const description = `${site.name} is a ${site.jobTitle.toLowerCase()} based in ${site.location}. This is the personal portfolio of ${site.name}, showcasing their work, skills, and projects. Explore the site to learn more about ${site.name}'s work and their contributions to the field of Electrical Engineering.`;
-const shortDescription = `${site.jobTitle} based in ${site.location}. This is the personal portfolio of ${site.name}, showcasing their work, skills, and projects. Explore the site to learn more about ${site.name}. `;
+const description = `${site.name} is an Electrical Engineering undergraduate at IIT Bhilai from ${site.location}. Portfolio of machine learning projects including Cyclone Forecast Lab, a global tropical cyclone track and intensity forecaster, plus research at HBCSE-TIFR as an NIUS Physics scholar.`;
+const shortDescription = `Electrical Engineering undergraduate at IIT Bhilai working on machine learning and cyclone forecasting. Projects, research and achievements of ${site.name}.`;
 
 export const siteMetadata: Metadata = {
   title: {
@@ -22,6 +22,15 @@ export const siteMetadata: Metadata = {
     'Algorithms',
     'Data Structures',
     'Open Source',
+    'Cyclone Forecasting',
+    'Weather Forecasting',
+    'XGBoost',
+    'Intrusion Detection',
+    'IIT Bhilai',
+    'NIT Durgapur',
+    'NIUS',
+    'HBCSE',
+    'TIFR',
     'Bhubaneswar',
     'Bhilai',
     'Kolkata',
@@ -30,7 +39,6 @@ export const siteMetadata: Metadata = {
     'Pune',
     'Raipur',
     'India',
-    // Add your own keywords here, e.g. 'React', 'Next.js', 'Node.js'
   ],
   authors: [{ name: site.name }],
   creator: site.name,

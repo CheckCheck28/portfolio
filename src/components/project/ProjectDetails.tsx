@@ -296,7 +296,7 @@ export default function ProjectDetails({ project }: { project: Project }) {
         <div className="relative flex flex-col items-center gap-6 py-6 sm:py-8">
           <div className="text-center flex flex-col items-center">
             <ScrollWordReveal
-              text="Have a project in mind?"
+              text="Want to talk about this project?"
               offset={['start 0.98', 'end 0.88']}
               className="text-muted text-base sm:text-lg justify-center mb-1"
             />

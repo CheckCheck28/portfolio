@@ -10,8 +10,9 @@ import AnimatedButton from '@/components/ui/AnimatedButton';
 
 export interface TechItem {
   name: string;
-  category: 'frontend' | 'backend' | 'database' | 'devops' | 'tools';
-  icon: string;
+  category: 'languages' | 'ml' | 'tools';
+  // Optional: items without an icon file simply show their group name.
+  icon?: string;
   level?: string;
   description?: string;
 }
@@ -26,61 +27,38 @@ export interface StackCategory {
 
 export const STACK_SECTIONS: StackCategory[] = [
   {
-    id: 'frontend',
-    title: 'Frontend',
+    id: 'languages',
+    title: 'Programming languages',
     technologies: [
-      { name: 'JavaScript', category: 'frontend', icon: '/Services/js.png' },
-      { name: 'TypeScript', category: 'frontend', icon: '/Services/typescript.svg' },
-      { name: 'React', category: 'frontend', icon: '/Services/react.png' },
-      { name: 'Next.js', category: 'frontend', icon: '/Services/next.webp' },
-      { name: 'Redux Toolkit', category: 'frontend', icon: '/Services/reduxtoolkit.svg' },
-      { name: 'Tailwind CSS', category: 'frontend', icon: '/Services/tailwind.png' },
-      { name: 'Bootstrap', category: 'frontend', icon: '/Services/bootstrap.svg' },
-      { name: 'GSAP', category: 'frontend', icon: '/Services/gsap.png' },
+      { name: 'Python', category: 'languages' },
+      { name: 'C', category: 'languages' },
+      { name: 'C++', category: 'languages' },
+      { name: 'SQL', category: 'languages' },
+      { name: 'JavaScript', category: 'languages', icon: '/Services/js.png' },
+      { name: 'LaTeX', category: 'languages' },
     ],
   },
   {
-    id: 'backend',
-    title: 'Backend & real-time',
+    id: 'ml',
+    title: 'Data analysis and ML',
     technologies: [
-      { name: 'Node.js', category: 'backend', icon: '/Services/node.png' },
-      { name: 'Express.js', category: 'backend', icon: '/Services/express.png' },
-      { name: 'Socket.io', category: 'backend', icon: '/Services/socketio.svg' },
-      { name: 'Firebase', category: 'backend', icon: '/Services/firebase.svg' },
-    ],
-  },
-  {
-    id: 'database',
-    title: 'Database & ORM',
-    technologies: [
-      { name: 'MongoDB', category: 'database', icon: '/Services/mongodb.svg' },
-      { name: 'Mongoose', category: 'database', icon: '/Services/mongoose.svg' },
-      { name: 'MySQL', category: 'database', icon: '/Services/mysql.svg' },
-    ],
-  },
-  {
-    id: 'devops',
-    title: 'DevOps & cloud',
-    technologies: [
-      { name: 'Docker', category: 'devops', icon: '/Services/docker.svg' },
-      { name: 'GitHub Actions', category: 'devops', icon: '/Services/githubactions.svg' },
-      { name: 'AWS', category: 'devops', icon: '/Services/aws.webp' },
-      { name: 'Nginx', category: 'devops', icon: '/Services/nginx.svg' },
-      { name: 'Linux', category: 'devops', icon: '/Services/linux.svg' },
+      { name: 'NumPy', category: 'ml' },
+      { name: 'Pandas', category: 'ml' },
+      { name: 'Scikit-Learn', category: 'ml' },
+      { name: 'XGBoost', category: 'ml' },
+      { name: 'PyTorch', category: 'ml' },
+      { name: 'TensorFlow', category: 'ml' },
     ],
   },
   {
     id: 'tools',
-    title: 'AI, testing & tools',
+    title: 'Tools and platforms',
     technologies: [
-      { name: 'Gemini AI', category: 'tools', icon: '/Services/geminiai.svg' },
-      { name: 'Jest', category: 'tools', icon: '/Services/jest.svg' },
-      { name: 'Zod', category: 'tools', icon: '/Services/zod.svg' },
-      { name: 'Stripe', category: 'tools', icon: '/Services/stripe.svg' },
-      { name: 'Cloudinary', category: 'tools', icon: '/Services/cloudinary.svg' },
       { name: 'Git', category: 'tools', icon: '/Services/git.png' },
-      { name: 'Postman', category: 'tools', icon: '/Services/postman-icon.svg' },
-      { name: 'Figma', category: 'tools', icon: '/Services/figma.png' },
+      { name: 'Linux (Ubuntu)', category: 'tools', icon: '/Services/linux.svg' },
+      { name: 'Docker', category: 'tools', icon: '/Services/docker.svg' },
+      { name: 'AWS', category: 'tools', icon: '/Services/aws.webp' },
+      { name: 'MATLAB', category: 'tools' },
     ],
   },
 ];
@@ -106,7 +84,7 @@ const TechStack = () => {
     { t: 'reach', serif: true },
     { t: 'for' },
   ];
-  const descriptionText = 'The tools and technologies you use most often.';
+  const descriptionText = 'The languages, libraries and tools I use most often.';
 
   useGSAP(
     () => {
@@ -260,13 +238,15 @@ const TechStack = () => {
                       reduced ? 'opacity-100' : 'opacity-0 group-data-[active=true]:opacity-100'
                     }`}
                   >
-                    <Image
-                      src={tech.icon}
-                      alt=""
-                      width={20}
-                      height={20}
-                      className="h-5 w-5 object-contain"
-                    />
+                    {tech.icon && (
+                      <Image
+                        src={tech.icon}
+                        alt=""
+                        width={20}
+                        height={20}
+                        className="h-5 w-5 object-contain"
+                      />
+                    )}
                     {tech.group}
                   </span>
                 </div>

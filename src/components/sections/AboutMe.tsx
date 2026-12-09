@@ -16,17 +16,31 @@ const CREDENTIALS = [
   },
   {
     year: '2026-30',
-    title: 'B.Tech in Electrical Engineering ',
+    title: 'B.Tech in Electrical Engineering',
     organization: 'Indian Institute of Technology, Bhilai',
-    stat: 'XX CGPA (ongoing)',
+    stat: 'First year (ongoing)',
     type: 'Education',
   },
-    {
+  {
+    year: '2026-now',
+    title: 'Design and PR Member',
+    organization: 'OpenLake, IIT Bhilai',
+    stat: 'Core organizing committee for Major League Hacking events, with 150+ hackathon participants',
+    type: 'Community',
+  },
+  {
     year: '2026',
     title: 'NIUS (Physics)',
     organization: 'HBCSE-TIFR, Mumbai',
-    stat: 'Selected among top 70 undergraduate students in India for Physics research',
+    stat: 'Selected among the top 70 undergraduate students in India for Physics research',
     type: 'Recognition',
+  },
+  {
+    year: '2025-26',
+    title: 'Junior Coordinator',
+    organization: 'IEEE Student Branch, NIT Durgapur',
+    stat: 'Workshops, guest lectures and competitions for 200+ student attendees',
+    type: 'Community',
   },
   {
     year: '2025-26',
@@ -45,7 +59,7 @@ const About = () => {
     { t: 'screen' },
   ];
   const descriptionText ="Electrical Engineering undergraduate experimenting with stuff.";
-  const aboutMeText = `Hello, I am Archit. I am a first-year Electrical Engineering undergraduate at IIT Bhilai, originally from Kataka.\n\nI do some competitive programming in my free time and growing up on the coast of Odisha sparked my interest in meteorological modeling. Plus, I am doing some AI/ML stuff too.\n\nRight now, I am exploring my life and finding new stuff to learn.`;
+  const aboutMeText = `Hello, I am Archit. I am a first-year Electrical Engineering undergraduate at IIT Bhilai, originally from Kataka (Cuttack), Odisha.\n\nGrowing up on the coast of Odisha sparked my interest in meteorological modeling, and that is how I got into forecasting with machine learning. My Cyclone Forecast Lab began as a Smart India Hackathon idea and grew into a benchmark of 15+ models across every ocean basin. I also do some competitive programming in my free time.\n\nIn 2026 I was selected for NIUS Physics at HBCSE-TIFR, and at IIT Bhilai I help run Major League Hacking events with OpenLake. Right now, I am exploring my life and finding new stuff to learn.`;
   const sectionRef = useRef<HTMLDivElement>(null);
   const tableRef = useRef<HTMLDivElement>(null);
 
@@ -238,7 +252,7 @@ const About = () => {
                 const isLeft = idx % 2 === 0;
                 return (
                   <div
-                    key={item.title}
+                    key={`${item.title}-${item.organization}`}
                     data-side={isLeft ? 'left' : 'right'}
                     className={`path-card w-[58%] ${isLeft ? 'text-left' : 'ml-auto text-right'}`}
                   >
@@ -268,7 +282,7 @@ const About = () => {
               <div aria-hidden="true" className="absolute bottom-0 left-[7px] top-0 w-px bg-white/15" />
               <div className="flex flex-col gap-12">
                 {CREDENTIALS.map((item) => (
-                  <article key={item.title} className="cred-row reveal-hide relative grid grid-cols-[32px_1fr] gap-x-5">
+                  <article key={`${item.title}-${item.organization}`} className="cred-row reveal-hide relative grid grid-cols-[32px_1fr] gap-x-5">
                     <div className="relative">
                       <span className="timeline-dot relative z-10 block h-[15px] w-[15px] rounded-full border-[3px] border-ink bg-accent" />
                     </div>

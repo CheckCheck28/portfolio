@@ -181,7 +181,7 @@ const Contact = () => {
           />
           <div className="max-w-2xl mb-12">
             <ScrollWordReveal
-              text="Have a product idea, a freelance project, or an open engineering role? Send over the details and I will get back to you soon."
+              text="Looking for a research or engineering intern, a teammate for a hackathon, or want to talk cyclones and machine learning? Send me a note and I will get back to you soon."
               offset={['start 0.95', 'end 0.7']}
               className="text-base sm:text-lg text-gray-soft font-sans leading-relaxed"
             />
@@ -246,7 +246,7 @@ const Contact = () => {
                 rows={5}
                 value={formData.message}
                 onChange={handleChange}
-                placeholder="Tell me about your project, timeline, or role..."
+                placeholder="Tell me about the project, internship or idea..."
                 aria-invalid={!!errors.message}
                 aria-describedby={errors.message ? 'message-error' : undefined}
                 className={`w-full px-4 py-3 text-sm sm:text-base border rounded-xl bg-surface text-cream placeholder:text-gray-soft resize-none focus:outline-none transition-all duration-300 border-white/[0.08] focus:border-accent focus:ring-1 focus:ring-accent/30 ${
