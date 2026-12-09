@@ -7,11 +7,13 @@ interface Props {
   text: string;
   minWeight?: number;
   maxWeight?: number;
+  /** Run the wave when scrolled into view instead of after the preloader (use for section headings). */
+  waveOnView?: boolean;
 }
 
 const OPSZ = 144;
 
-export default function ReactiveSerif({ text, minWeight = 350, maxWeight = 650 }: Props) {
+export default function ReactiveSerif({ text, minWeight = 350, maxWeight = 650, waveOnView = false }: Props) {
   const chars = Array.from(text);
   const els = useRef<(HTMLSpanElement | null)[]>([]);
 
@@ -103,21 +105,39 @@ export default function ReactiveSerif({ text, minWeight = 350, maxWeight = 650 }
       kick();
     };
     let waveTimer: number | undefined;
-    const win = window as unknown as { __preloaderDone?: boolean };
-    if (win.__preloaderDone) {
-      waveTimer = window.setTimeout(startWave, 900);
+    let io: IntersectionObserver | undefined;
+    if (waveOnView) {
+      const host = els.current[0]?.parentElement;
+      if (host && 'IntersectionObserver' in window) {
+        io = new IntersectionObserver(
+          (entries) => {
+            if (entries.some((e) => e.isIntersecting)) {
+              waveTimer = window.setTimeout(startWave, 350);
+              io?.disconnect();
+            }
+          },
+          { threshold: 0.6 },
+        );
+        io.observe(host);
+      }
     } else {
-      window.addEventListener('preloaderComplete', startWave, { once: true });
+      const win = window as unknown as { __preloaderDone?: boolean };
+      if (win.__preloaderDone) {
+        waveTimer = window.setTimeout(startWave, 900);
+      } else {
+        window.addEventListener('preloaderComplete', startWave, { once: true });
+      }
     }
 
     return () => {
       if (raf) cancelAnimationFrame(raf);
       if (waveTimer) clearTimeout(waveTimer);
+      io?.disconnect();
       window.removeEventListener('pointermove', onMove);
       window.removeEventListener('preloaderComplete', startWave);
       document.documentElement.removeEventListener('pointerleave', onLeave);
     };
-  }, [text, minWeight, maxWeight, chars.length]);
+  }, [text, minWeight, maxWeight, chars.length, waveOnView]);
 
   return (
     <>

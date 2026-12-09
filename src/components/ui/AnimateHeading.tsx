@@ -3,6 +3,7 @@
 import React, { useRef } from 'react';
 import { gsap, SplitText, useGSAP } from '@/lib/gsap';
 import { EASE } from '@/lib/motion';
+import ReactiveSerif from '@/components/ui/ReactiveSerif';
 import { useReducedMotion } from '@/lib/useReducedMotion';
 
 export interface HeadingWord {
@@ -43,6 +44,11 @@ const AnimatedHeading: React.FC<AnimatedHeadingProps> = ({
       const splits: SplitText[] = [];
       const chars: HTMLElement[] = [];
       root.querySelectorAll<HTMLElement>('.ah-word').forEach((wordEl) => {
+        // Serif words are built from ReactiveSerif's own letters, so animate them as one piece.
+        if (wordEl.dataset.serif === 'true') {
+          chars.push(wordEl);
+          return;
+        }
         const split = SplitText.create(wordEl, {
           type: 'chars',
           charsClass: 'ah-char',
@@ -100,6 +106,7 @@ const AnimatedHeading: React.FC<AnimatedHeadingProps> = ({
           {resolvedWords.map((word, i) => (
             <span
               key={`${word.t}-${i}`}
+              data-serif={word.serif ? 'true' : undefined}
               className={`ah-word relative inline-block overflow-visible ${
                 word.serif ? `serif-accent normal-case font-normal text-[1.04em] ${accentClassName}` : ''
               }`}
@@ -109,7 +116,7 @@ const AnimatedHeading: React.FC<AnimatedHeadingProps> = ({
                 ...(word.serif ? {} : {}),
               }}
             >
-              {word.t}
+              {word.serif ? <ReactiveSerif text={word.t} minWeight={350} maxWeight={650} waveOnView /> : word.t}
             </span>
           ))}
         </span>

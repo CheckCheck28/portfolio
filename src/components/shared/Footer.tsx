@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import AnimatedLink from '@/components/ui/AnimateLink';
 import Magnetic from '@/components/ui/Magnetic';
+import ReactiveSerif from '@/components/ui/ReactiveSerif';
 import { FaArrowUp } from 'react-icons/fa';
 import { useHandleLinkClick } from '@/lib/navigation';
 import { useLenis } from '@/components/providers/SmoothScrollProvider';
@@ -63,7 +64,7 @@ const Footer = () => {
     <footer ref={footerRef} className="relative z-30 bg-ink border-t border-border-subtle px-6 sm:px-8 md:px-12 py-12 md:py-16">
       <div className="max-w-7xl mx-auto">
         <p aria-hidden="true" className="mb-6 md:mb-8 select-none font-display font-semibold tracking-[-0.06em] leading-[0.95] whitespace-nowrap text-[clamp(1.5rem,11.4vw,11.5rem)] text-light/90">
-          {site.firstName} <span className="serif-accent text-gold">{site.lastName}</span>
+          {site.firstName} <span className="serif-accent text-gold"><ReactiveSerif text={site.lastName} waveOnView /></span>
         </p>
         {site.localizedNames.length > 0 && (
           <div className="mb-12 md:mb-16 -mt-4 md:-mt-8 flex items-center gap-5 md:gap-8">
