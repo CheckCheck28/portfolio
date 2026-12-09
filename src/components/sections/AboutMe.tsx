@@ -9,24 +9,23 @@ import Portrait from '@/components/canvas/Portrait';
 
 const CREDENTIALS = [
   {
-    year: '2026-27',
+    year: '2026-Present',
     title: 'Research Intern',
     organization: 'IMPACT Lab, IIT Patna',
     type: 'Internship',
   },
   {
-    year: '2026-30',
+    year: '2026-Present',
     title: 'B.Tech in Electrical Engineering',
     organization: 'Indian Institute of Technology, Bhilai',
     stat: 'First year (ongoing)',
     type: 'Education',
   },
   {
-    year: '2026-now',
+    year: '2026-Present',
     title: 'Design and PR Member',
     organization: 'OpenLake, IIT Bhilai',
-    stat: 'Core organizing committee for Major League Hacking events, with 150+ hackathon participants',
-    type: 'Community',
+    type: 'Club',
   },
   {
     year: '2026',
@@ -39,8 +38,7 @@ const CREDENTIALS = [
     year: '2025-26',
     title: 'Junior Coordinator',
     organization: 'IEEE Student Branch, NIT Durgapur',
-    stat: 'Workshops, guest lectures and competitions for 200+ student attendees',
-    type: 'Community',
+    type: 'Club',
   },
   {
     year: '2025-26',

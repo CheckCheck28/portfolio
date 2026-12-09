@@ -181,7 +181,7 @@ const Contact = () => {
           />
           <div className="max-w-2xl mb-12">
             <ScrollWordReveal
-              text="Looking for a research or engineering intern, a teammate for a hackathon, or want to talk cyclones and machine learning? Send me a note and I will get back to you soon."
+              text="Looking for a research or engineering intern in ECE, EE or AI/ML? Send me a note and I will get back to you soon."
               offset={['start 0.95', 'end 0.7']}
               className="text-base sm:text-lg text-gray-soft font-sans leading-relaxed"
             />
