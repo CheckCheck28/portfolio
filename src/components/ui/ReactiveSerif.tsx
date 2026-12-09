@@ -11,9 +11,7 @@ interface Props {
   waveOnView?: boolean;
 }
 
-const OPSZ = 144;
-
-export default function ReactiveSerif({ text, minWeight = 350, maxWeight = 650, waveOnView = false }: Props) {
+export default function ReactiveSerif({ text, minWeight = 400, maxWeight = 800, waveOnView = false }: Props) {
   const chars = Array.from(text);
   const els = useRef<(HTMLSpanElement | null)[]>([]);
 
@@ -30,14 +28,12 @@ export default function ReactiveSerif({ text, minWeight = 350, maxWeight = 650, 
     let idleSince = 0;
     const fine = hasFinePointer();
 
-    const cap = window.innerWidth < 640 ? Math.min(maxWeight, 500) : maxWeight;
+    const cap = window.innerWidth < 640 ? Math.min(maxWeight, 650) : maxWeight;
     const apply = (i: number, v: number) => {
       const el = els.current[i];
       if (!el) return;
       const w = Math.round(minWeight + (cap - minWeight) * v);
-      const soft = Math.round(100 - 90 * v);
-      const wonk = v > 0.55 ? 1 : 0;
-      el.style.fontVariationSettings = `'opsz' ${OPSZ}, 'wght' ${w}, 'SOFT' ${soft}, 'WONK' ${wonk}`;
+      el.style.fontVariationSettings = `'wght' ${w}`;
     };
 
     const frame = (now: number) => {
@@ -150,7 +146,7 @@ export default function ReactiveSerif({ text, minWeight = 350, maxWeight = 650, 
               els.current[i] = el;
             }}
             className="inline-block"
-            style={{ fontVariationSettings: `'opsz' ${OPSZ}, 'wght' ${minWeight}, 'SOFT' 100, 'WONK' 0` }}
+            style={{ fontVariationSettings: `'wght' ${minWeight}` }}
           >
             {c}
           </span>

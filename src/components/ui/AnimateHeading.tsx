@@ -116,7 +116,7 @@ const AnimatedHeading: React.FC<AnimatedHeadingProps> = ({
                 ...(word.serif ? {} : {}),
               }}
             >
-              {word.serif ? <ReactiveSerif text={word.t} minWeight={350} maxWeight={650} waveOnView /> : word.t}
+              {word.serif ? <ReactiveSerif text={word.t} minWeight={400} maxWeight={800} waveOnView /> : word.t}
             </span>
           ))}
         </span>

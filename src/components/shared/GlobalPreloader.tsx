@@ -461,7 +461,7 @@ export default function GlobalPreloader({ onReveal, onComplete, quick = false }:
     <div aria-hidden="true" className="ld-text absolute inset-0 flex flex-col items-center justify-center gap-6 pointer-events-none opacity-0">
       <p className="flex items-baseline gap-[0.45em] text-3xl sm:text-5xl text-cream/90 leading-none">
         <span className="font-sans font-semibold tracking-tight">{site.firstName}</span>
-        <span className="italic font-normal text-gold" style={{ fontFamily: 'var(--font-fraunces), serif' }}>
+        <span className="serif-accent text-gold">
           {site.lastName}
         </span>
       </p>
